@@ -14,8 +14,20 @@
     seo_webpage_node(url('/'), $resolvedHomeTitle, $resolvedHomeDescription, default_og_image_url()),
   ];
 
-  foreach ($products as $product) {
-    $schemaGraphExtra[] = seo_product_schema_node($product);
+  // Product markup belongs on product pages; the home page lists them.
+  if ($products->isNotEmpty()) {
+    $schemaGraphExtra[] = [
+      '@type' => 'ItemList',
+      '@id' => url('/').'#featured-products',
+      'name' => __('Produk besek bambu pilihan'),
+      'numberOfItems' => $products->count(),
+      'itemListElement' => $products->values()->map(fn ($product, $index) => [
+        '@type' => 'ListItem',
+        'position' => $index + 1,
+        'url' => route('shop.product', $product),
+        'name' => $product->name,
+      ])->all(),
+    ];
   }
 @endphp
 {!! json_encode($schemaGraphExtra, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -26,7 +38,6 @@
   <main id="main-content" class="page-main">
     <div class="bb-wrap">
       <x-hero :gallery-items="$galleryItems" :products="$products" />
-      <x-categories-section :categories="$categories ?? collect()" />
       <x-products-section :products="$products->take(8)" />
     </div>
     <x-story-band />

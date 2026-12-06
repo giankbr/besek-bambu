@@ -66,6 +66,10 @@
       @endif
     </section>
 
+    @if ($products->total() > 0 && $products->onFirstPage())
+      <x-catalog-guide :category="$category" />
+    @endif
+
     <x-site-footer />
   </main>
 @endsection

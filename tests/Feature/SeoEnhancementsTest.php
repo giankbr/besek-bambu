@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -32,7 +33,7 @@ class SeoEnhancementsTest extends TestCase
         $response->assertSee('Besek Bambu', false);
     }
 
-    public function test_homepage_product_schema_includes_merchant_listing_fields(): void
+    public function test_homepage_lists_products_as_item_list_schema(): void
     {
         Product::create([
             'name' => 'Besek Test Schema',
@@ -49,8 +50,30 @@ class SeoEnhancementsTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('"@type":"Product"', false);
+        $response->assertSee('"@type":"ItemList"', false);
         $response->assertSee('Besek Test Schema', false);
+        $response->assertSee(route('shop.product', 'besek-test-schema'), false);
+        $response->assertDontSee('"@type":"Product"', false);
+    }
+
+    public function test_product_page_schema_includes_merchant_listing_fields(): void
+    {
+        Product::create([
+            'name' => 'Besek Test Schema',
+            'slug' => 'besek-test-schema',
+            'icon' => '🧺',
+            'price' => 100000,
+            'stock' => 5,
+            'rating' => 5,
+            'color_class' => 'p-1',
+            'is_active' => true,
+            'sort_order' => 0,
+        ]);
+
+        $response = $this->get('/products/besek-test-schema');
+
+        $response->assertOk();
+        $response->assertSee('"@type":"Product"', false);
         $response->assertSee('"shippingDetails"', false);
         $response->assertSee('"hasMerchantReturnPolicy"', false);
     }
@@ -75,5 +98,34 @@ class SeoEnhancementsTest extends TestCase
         $response->assertOk();
         $response->assertDontSee('&amp;amp;', false);
         $response->assertSee('Hantaran, Hampers &amp; Kemasan Anyaman', false);
+    }
+
+    public function test_shop_and_category_pages_show_guide_with_faq_schema(): void
+    {
+        $category = Category::create(['title' => '16×16', 'slug' => '16x16', 'sort_order' => 0]);
+
+        Product::create([
+            'name' => 'Besek Guide Test 16x16',
+            'slug' => 'besek-guide-test-16x16',
+            'icon' => '🧺',
+            'price' => 50000,
+            'stock' => 5,
+            'rating' => 5,
+            'color_class' => 'p-1',
+            'is_active' => true,
+            'sort_order' => 0,
+            'category_id' => $category->id,
+        ]);
+
+        $shop = $this->get('/shop');
+        $shop->assertOk();
+        $shop->assertSee('"@type":"FAQPage"', false);
+        $shop->assertSee('Pertanyaan umum');
+
+        $categoryPage = $this->get('/categories/16x16');
+        $categoryPage->assertOk();
+        $categoryPage->assertSee('"@type":"FAQPage"', false);
+        $categoryPage->assertSee('Tentang besek bambu 16×16');
+        $categoryPage->assertSee('nasi kotak porsi biasa');
     }
 }

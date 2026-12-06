@@ -173,6 +173,10 @@
       </div>
     </section>
 
+    @if ($products->onFirstPage() && ! $searchTerm && ! $activeCategory && ! $minPrice && ! $maxPrice && ! $minRating)
+      <x-catalog-guide />
+    @endif
+
     <x-site-footer />
   </main>
   <script>
