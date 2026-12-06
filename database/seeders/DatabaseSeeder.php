@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             ProductReviewSeeder::class,
             CouponSeeder::class,
             BlogPostSeeder::class,
+            SeoKeywordPostsSeeder::class,
         ]);
     }
 }

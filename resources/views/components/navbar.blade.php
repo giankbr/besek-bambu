@@ -120,7 +120,7 @@
           <div class="nav-lang__menu" role="menu">
             @foreach ($locales as $code => $label)
               <a
-                href="{{ localized_url($code) }}"
+                href="{{ route('locale.switch', $code) }}" rel="nofollow" hreflang="{{ $code }}"
                 class="nav-lang__item @if ($activeLocale === $code) is-active @endif"
                 role="menuitem"
                 @if ($activeLocale === $code) aria-current="true" @endif
@@ -221,7 +221,7 @@
     <div class="bb-mnav__prefs">
       <div class="bb-mnav__lang" role="group" aria-label="{{ __('nav.language') }}">
         @foreach ($locales as $code => $label)
-          <a href="{{ localized_url($code) }}" @class(['is-active' => $activeLocale === $code]) @if ($activeLocale === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
+          <a href="{{ route('locale.switch', $code) }}" rel="nofollow" hreflang="{{ $code }}" @class(['is-active' => $activeLocale === $code]) @if ($activeLocale === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
         @endforeach
       </div>
       <x-theme-toggle class="bb-mnav__theme" />

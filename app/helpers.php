@@ -1107,11 +1107,8 @@ if (! function_exists('seo_offer_shipping_details_schema')) {
 
         return [
             '@type' => 'OfferShippingDetails',
-            'shippingRate' => [
-                '@type' => 'MonetaryAmount',
-                'value' => 0,
-                'currency' => 'IDR',
-            ],
+            // No shippingRate: the real rate comes from RajaOngkir at
+            // checkout, and a fixed 0 would advertise free shipping.
             'shippingDestination' => [
                 '@type' => 'DefinedRegion',
                 'addressCountry' => 'ID',

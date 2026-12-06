@@ -7,6 +7,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LegacyRedirectController;
+use App\Http\Controllers\MerchantFeedController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
@@ -53,6 +54,7 @@ Route::get('/category/{slug}', [LegacyRedirectController::class, 'category'])
     ->name('legacy.category');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/feeds/google-merchant.xml', [MerchantFeedController::class, 'google'])->name('feeds.google-merchant');
 Route::get('/sitemap-static.xml', [SitemapController::class, 'staticChunk'])->name('sitemap.static');
 Route::get('/sitemap-blog.xml', [SitemapController::class, 'blogChunk'])->name('sitemap.blog');
 Route::get('/sitemap-products-{page}.xml', [SitemapController::class, 'productChunk'])

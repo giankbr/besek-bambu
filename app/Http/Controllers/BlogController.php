@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use App\Models\Product;
 use Illuminate\View\View;
 
 class BlogController extends Controller
@@ -42,9 +43,17 @@ class BlogController extends Controller
             ->limit(3)
             ->get();
 
+        $ctaPhoto = Product::query()
+            ->where('is_active', true)
+            ->whereNotNull('image_url')
+            ->where('image_url', '!=', '')
+            ->orderBy('sort_order')
+            ->value('image_url');
+
         return view('pages.blog.show', [
             'post' => $post,
             'related' => $related,
+            'ctaPhoto' => $ctaPhoto,
         ]);
     }
 }

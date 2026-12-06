@@ -86,16 +86,21 @@
         {!! $post->localizedBody() !!}
       </div>
 
-      <aside class="bb-cta bb-article__cta" aria-label="{{ __('Belanja besek') }}">
-        <div class="bb-cta__copy">
-          <h2>{{ __('Siap memilih besek untuk acara Anda?') }}</h2>
+      <section class="bb-news bb-cta-panel bb-article__cta" aria-labelledby="article-cta-title">
+        <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
+          @if ($ctaPhoto ?? null)
+            <x-img :src="$ctaPhoto" alt="" sizes="(max-width: 860px) 100vw, 520px" width="640" height="640" />
+          @endif
+        </div>
+        <div class="bb-news__body">
+          <h2 id="article-cta-title">{{ __('Siap memilih besek untuk acara Anda?') }}</h2>
           <p>{{ __('Lihat semua ukuran di katalog, atau minta penawaran untuk pesanan grosir dan custom.') }}</p>
+          <div class="bb-page__ctas">
+            <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--primary">{{ __('Lihat katalog besek') }}</a>
+            <a href="{{ route('wholesale') }}" class="bb-btn bb-btn--ghost">{{ __('Pesan grosir / custom') }}</a>
+          </div>
         </div>
-        <div class="bb-page__ctas">
-          <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--light">{{ __('Lihat katalog besek') }}</a>
-          <a href="{{ route('wholesale') }}" class="bb-btn bb-btn--outline-light">{{ __('Pesan grosir / custom') }}</a>
-        </div>
-      </aside>
+      </section>
 
       @if ($related->isNotEmpty())
         <section class="bb-block bb-article__related" aria-labelledby="related-title">

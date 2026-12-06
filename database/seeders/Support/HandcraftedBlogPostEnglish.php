@@ -15,7 +15,7 @@ class HandcraftedBlogPostEnglish
             'panduan-ukuran-besek-seserahan-pernikahan' => [
                 'title_en' => 'Basket Size Guide for Wedding Seserahan',
                 'excerpt_en' => 'Not sure which basket size to pick for engagement or seserahan? A practical guide from 7×7 to 20×20 with filling ideas.',
-                'meta_title_en' => 'Wedding Seserahan Basket Size Guide — 7×7 to 20×20',
+                'meta_title_en' => 'Wedding Seserahan Basket Size Guide: 7×7 to 20×20',
                 'meta_description_en' => 'Complete guide to choosing bamboo basket sizes for wedding seserahan & hantaran. 12×12, 15×15, 20×20 recommendations plus packing tips.',
                 'body_en' => <<<'HTML'
 <p>Wedding seserahan is a meaningful moment — and bamboo baskets are a favourite container for their natural, warm, eco-friendly feel. Choosing the right size is often the first question for couples.</p>
@@ -36,8 +36,8 @@ HTML,
             ],
             'ide-isi-besek-hantaran-estetik' => [
                 'title_en' => '7 Aesthetic Hantaran Basket Filling Ideas',
-                'excerpt_en' => 'From food parcels to traditional keepsakes — photogenic, meaningful hantaran filling ideas.',
-                'meta_title_en' => '7 Aesthetic Hantaran Basket Ideas — Hampers & Seserahan',
+                'excerpt_en' => 'From food parcels to traditional keepsakes, photogenic, meaningful hantaran filling ideas.',
+                'meta_title_en' => '7 Aesthetic Hantaran Basket Ideas: Hampers & Seserahan',
                 'meta_description_en' => 'Hantaran basket inspiration: food parcels, dates, honey, cookies, and ribbon styling. Packing tips for a clean, Instagram-worthy look.',
                 'body_en' => <<<'HTML'
 <p>A bamboo basket is more than a container — it carries the story you want to tell. Here are favourite fillings our customers choose for hantaran, hampers, and seserahan.</p>
@@ -60,7 +60,7 @@ HTML,
             'besek-bambu-vs-kemasan-plastik-umkm' => [
                 'title_en' => 'Bamboo Baskets vs Plastic Packaging: Why MSMEs Switch',
                 'excerpt_en' => 'Eco packaging is not a passing trend. Learn why F&B MSMEs and local brands choose handwoven bamboo baskets.',
-                'meta_title_en' => 'Bamboo Basket vs Plastic — Eco Packaging for MSMEs',
+                'meta_title_en' => 'Bamboo Basket vs Plastic: Eco Packaging for MSMEs',
                 'meta_description_en' => 'Bamboo basket vs plastic packaging for MSMEs: aesthetics, food-safe use, biodegradability, and a more premium brand image.',
                 'body_en' => <<<'HTML'
 <p>More culinary MSMEs and local brands are replacing single-use plastic boxes with woven bamboo packaging — not only for the environment, but for how customers <em>perceive</em> the product.</p>
@@ -81,7 +81,7 @@ HTML,
             'cara-merawat-besek-bambu-awet' => [
                 'title_en' => 'How to Care for Bamboo Baskets So They Last',
                 'excerpt_en' => 'Simple tips to clean, dry, and store handwoven bamboo baskets after hantaran or food packaging use.',
-                'meta_title_en' => 'How to Care for Bamboo Baskets — Long-lasting & Mold-free',
+                'meta_title_en' => 'How to Care for Bamboo Baskets: Long-lasting & Mold-free',
                 'meta_description_en' => 'Guide to caring for handmade bamboo baskets: cleaning, drying, storage, and mold prevention for reuse.',
                 'body_en' => <<<'HTML'
 <p>Bamboo baskets last through many uses when cared for properly. Natural weave is more sensitive than plastic, but simple habits keep them neat for a long time.</p>
@@ -107,8 +107,8 @@ HTML,
             ],
             'besek-bambu-hampers-lebaran' => [
                 'title_en' => 'Bamboo Baskets for Eid Hampers: Elegant Parcel Ideas',
-                'excerpt_en' => 'Eid hamper inspiration with woven baskets: cookies, dates, and local treats — premium without plastic boxes.',
-                'meta_title_en' => 'Bamboo Baskets for Eid Hampers — Elegant Parcel Ideas',
+                'excerpt_en' => 'Eid hamper inspiration with woven baskets: cookies, dates, and local treats, premium without plastic boxes.',
+                'meta_title_en' => 'Bamboo Baskets for Eid Hampers: Elegant Parcel Ideas',
                 'meta_description_en' => 'Eid hamper ideas with handmade bamboo baskets. Filling tips, recommended sizes, and wholesale orders for MSMEs & souvenir shops.',
                 'body_en' => <<<'HTML'
 <p>Eid is peak parcel season in Indonesia. Bamboo baskets feel warm and traditional in a way generic cardboard cannot — and they are eco-friendly.</p>
@@ -131,7 +131,7 @@ HTML,
             'besek-untuk-toko-oleh-oleh-umkm' => [
                 'title_en' => 'Choosing Baskets for Souvenir Shops & Culinary MSMEs',
                 'excerpt_en' => 'Practical guide to bamboo basket sizes for souvenirs, snacks, and light food sold in retail shops.',
-                'meta_title_en' => 'Baskets for Souvenir Shops & MSMEs — Packaging Guide',
+                'meta_title_en' => 'Baskets for Souvenir Shops & MSMEs: Packaging Guide',
                 'meta_description_en' => 'How to choose bamboo baskets for souvenir shops and food MSMEs: sizes, food-safe liners, wholesale pricing, and shelf display tips.',
                 'body_en' => <<<'HTML'
 <p>Many souvenir shops in Java and Bali use woven packaging because tourists want something authentic. Bamboo baskets suit chips, cakes, sambal, and dry goods.</p>
@@ -154,7 +154,7 @@ HTML,
             'custom-logo-besek-bambu-proses-moq' => [
                 'title_en' => 'Custom Logo on Bamboo Baskets: Process, MOQ & Lead Time',
                 'excerpt_en' => 'Want branded bamboo baskets for your shop or event? Learn custom options, minimum order, and production timeline.',
-                'meta_title_en' => 'Custom Logo on Bamboo Baskets — Process & MOQ',
+                'meta_title_en' => 'Custom Logo on Bamboo Baskets: Process & MOQ',
                 'meta_description_en' => 'Guide to custom-logo bamboo basket orders: sticker/ribbon branding, minimum quantity, production estimate, and brief tips for artisans.',
                 'body_en' => <<<'HTML'
 <p>Branding on woven packaging makes your product more memorable. We serve F&B brands, wedding planners, and corporate gifting.</p>
@@ -176,7 +176,7 @@ HTML,
             'besek-kemasan-kue-pastry-food-safe' => [
                 'title_en' => 'Bamboo Baskets for Cakes & Pastry Packaging',
                 'excerpt_en' => 'Bakeries use woven baskets for premium presentation. Food-safe tips and sizes for different baked goods.',
-                'meta_title_en' => 'Bamboo Baskets for Cakes & Pastry — Food-Safe Tips',
+                'meta_title_en' => 'Bamboo Baskets for Cakes & Pastry: Food-Safe Tips',
                 'meta_description_en' => 'Using bamboo baskets for cakes, pastry, and bakery products: food-safe liners, sizes 12×12–20×20, and care for dry vs moist items.',
                 'body_en' => <<<'HTML'
 <p>Cookies, brownies, and dry pastry are very popular in bamboo baskets. The rustic-premium look suits home bakeries and established brands alike.</p>
@@ -199,7 +199,7 @@ HTML,
             'souvenir-pernikahan-besek-bambu' => [
                 'title_en' => 'Wedding Favours from Bamboo Baskets: Sizes & Budget',
                 'excerpt_en' => 'Mini baskets as wedding guest favours: 7×7 and 12×12 sizes, filling ideas, and tips for large orders.',
-                'meta_title_en' => 'Wedding Favour Bamboo Baskets — Sizes & Budget',
+                'meta_title_en' => 'Wedding Favour Bamboo Baskets: Sizes & Budget',
                 'meta_description_en' => 'Wedding favour ideas with handmade bamboo baskets: 7×7 & 12×12 sizes, affordable fillings, wholesale for hundreds of guests.',
                 'body_en' => <<<'HTML'
 <p>Bamboo favour baskets appeal to couples who want a natural look without single-use plastic. Small sizes are enough for a thank-you token.</p>
@@ -220,7 +220,7 @@ HTML,
             'besek-bambu-corporate-gifting' => [
                 'title_en' => '5 Reasons Bamboo Baskets Work for Corporate Gifting',
                 'excerpt_en' => 'Eco corporate gifts are in demand. Why HR and marketing teams choose bamboo baskets for staff & client parcels.',
-                'meta_title_en' => 'Bamboo Baskets for Corporate Gifting — 5 Reasons',
+                'meta_title_en' => 'Bamboo Baskets for Corporate Gifting: 5 Reasons',
                 'meta_description_en' => 'Why bamboo baskets suit corporate gifting: ESG story, premium look, custom logo, and authentic Indonesian craft.',
                 'body_en' => <<<'HTML'
 <p>Companies increasingly care about the environmental impact of corporate gifts. Handwoven bamboo baskets balance professional, sustainable, and authentic.</p>
