@@ -15,8 +15,8 @@
       @if (session('newsletter_status'))
         <p class="bb-news__flash" role="status">{{ session('newsletter_status') }}</p>
       @endif
-      @if ($errors->has('name') || $errors->has('email'))
-        <p class="bb-news__flash bb-news__flash--error" role="alert">{{ $errors->first('name') ?: $errors->first('email') }}</p>
+      @if ($errors->hasAny(['name', 'email', 'captcha_answer', 'cf-turnstile-response']))
+        <p class="bb-news__flash bb-news__flash--error" role="alert">{{ $errors->first('name') ?: ($errors->first('email') ?: ($errors->first('captcha_answer') ?: $errors->first('cf-turnstile-response'))) }}</p>
       @endif
 
       <form class="bb-news__form" action="{{ route('newsletter.subscribe') }}" method="post">
@@ -30,6 +30,7 @@
           <span>{{ __('Email') }}</span>
           <input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required autocomplete="email" inputmode="email" />
         </label>
+        <x-math-captcha form="newsletter" />
         <x-turnstile />
         <button type="submit" class="bb-btn bb-btn--primary">{{ __('Daftar') }}</button>
       </form>

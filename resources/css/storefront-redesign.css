@@ -1001,3 +1001,8 @@ html[data-theme='dark'] .bb-auth__aside p { background: rgba(17, 21, 19, .88); }
 .bb-faq p { margin: 0 0 18px; max-width: 62ch; line-height: 1.65; color: var(--bb-muted); }
 @media (max-width: 860px) { .bb-guide { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .bb-faq summary::after { transition: none; } }
+
+/* Math captcha in the newsletter form: question on one line, input one column wide */
+.bb-news__form .bb-captcha { grid-column: 1 / -1; }
+.bb-news__form .bb-captcha input { max-width: calc(50% - 6px); }
+@media (max-width: 560px) { .bb-news__form .bb-captcha input { max-width: none; } }

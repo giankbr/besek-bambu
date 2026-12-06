@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\NewsletterWelcomeStatus;
 use App\Models\NewsletterSubscriber;
+use App\Rules\PersonName;
 use App\Rules\Turnstile;
 use App\Services\NewsletterWelcomeService;
+use App\Support\MathCaptcha;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class NewsletterController extends Controller
 {
@@ -24,9 +27,18 @@ class NewsletterController extends Controller
         $request->validate(['cf-turnstile-response' => [new Turnstile]]);
 
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:60', new PersonName],
             'email' => ['required', 'email', 'max:255'],
         ]);
+
+        if (MathCaptcha::enabled()) {
+            $error = MathCaptcha::check('newsletter', $request->input('captcha_token'), $request->input('captcha_answer'));
+
+            if ($error !== null) {
+                throw ValidationException::withMessages(['captcha_answer' => $error])
+                    ->redirectTo(url()->previous().'#newsletter');
+            }
+        }
 
         $email = strtolower($data['email']);
 

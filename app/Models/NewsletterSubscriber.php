@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Rules\PersonName;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,7 +35,8 @@ class NewsletterSubscriber extends Model
     {
         $name = trim((string) $this->name);
 
-        if ($name !== '') {
+        // Never echo a name that could be a link or message into an email.
+        if (PersonName::looksValid($name)) {
             return $name;
         }
 

@@ -876,5 +876,12 @@
     "Panduan ukuran besek": "Besek size guide",
     "Ukuran lainnya": "Other sizes",
     "Pertanyaan umum": "Common questions",
-    "Produk besek bambu pilihan": "Featured bamboo besek"
+    "Produk besek bambu pilihan": "Featured bamboo besek",
+    "Berapa :a tambah :b?": "What is :a plus :b?",
+    "Muat ulang halaman, lalu jawab pertanyaan pengecekannya.": "Reload the page, then answer the check question.",
+    "Pertanyaan pengecekan sudah kedaluwarsa. Muat ulang halaman, lalu coba lagi.": "The check question has expired. Reload the page and try again.",
+    "Terlalu cepat. Tunggu sebentar, lalu kirim lagi.": "That was too fast. Wait a moment, then send again.",
+    "Jawaban pengecekan belum tepat. Hitung lagi, lalu tulis dengan angka.": "That answer is not right. Work it out again and type it as a number.",
+    "Tulis nama Anda dengan huruf saja, tanpa link atau angka.": "Write your name in letters only, without links or numbers.",
+    "Tulis angka": "Number"
 }
