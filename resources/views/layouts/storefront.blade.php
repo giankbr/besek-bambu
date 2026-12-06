@@ -83,6 +83,7 @@
 <body class="storefront-body">
 @yield('content')
 <x-confirm-dialog />
+<x-cart-toast />
 <x-floating-whatsapp />
 @stack('scripts')
 </body>

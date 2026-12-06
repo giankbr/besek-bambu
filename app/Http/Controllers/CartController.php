@@ -45,7 +45,18 @@ class CartController extends Controller
             abort_unless($product->stock > 0, 422, 'Product unavailable.');
         }
 
-        $cart->add($product, (int) ($data['quantity'] ?? 1), $variant);
+        $quantity = (int) ($data['quantity'] ?? 1);
+        $cart->add($product, $quantity, $variant);
+
+        // Quick-add from a product card: keep the shopper where they were.
+        if ($request->boolean('stay')) {
+            $previous = strtok(url()->previous(), '#');
+
+            return redirect()->to($previous.'#product-'.$product->id)->with('cart_added', [
+                'name' => $product->name,
+                'quantity' => $quantity,
+            ]);
+        }
 
         return redirect()->route('cart.show')->with('status', 'Added to cart.');
     }

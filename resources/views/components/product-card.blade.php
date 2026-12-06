@@ -11,7 +11,7 @@
   }
 @endphp
 
-<article class="bb-pcard">
+<article class="bb-pcard" id="product-{{ $product->id }}">
   <a class="bb-pcard__img bb-media bb-ph" href="{{ route('shop.product', $product) }}" aria-label="{{ $product->name }}" tabindex="-1">
     @if ($product->image_url)
       <img src="{{ image_src($product->image_url) }}" alt="" loading="lazy" width="400" height="400" decoding="async" />
@@ -39,6 +39,7 @@
         @csrf
         <input type="hidden" name="product_id" value="{{ $product->id }}">
         <input type="hidden" name="quantity" value="{{ $product->min_order_quantity ?? 1 }}">
+        <input type="hidden" name="stay" value="1">
         <button type="submit" class="bb-pcard__add">{{ __('Tambah') }}</button>
       </form>
     @elseif ($product->stock > 0)

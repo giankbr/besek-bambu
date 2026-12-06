@@ -57,6 +57,7 @@
               <textarea name="message" rows="6" required minlength="10" maxlength="5000">{{ old('message') }}</textarea>
               @error('message')<span class="form-error">{{ $message }}</span>@enderror
             </label>
+            <x-turnstile />
             <button type="submit" class="hero-cta">{{ __('Kirim pesan') }}</button>
           </form>
         </div>

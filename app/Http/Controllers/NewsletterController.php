@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\NewsletterWelcomeStatus;
 use App\Models\NewsletterSubscriber;
+use App\Rules\Turnstile;
 use App\Services\NewsletterWelcomeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,6 +20,8 @@ class NewsletterController extends Controller
         if (filled($request->input('company'))) {
             return $this->redirectWithStatus(__('Terima kasih! Cek inbox Anda untuk email konfirmasi.'));
         }
+
+        $request->validate(['cf-turnstile-response' => [new Turnstile]]);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],

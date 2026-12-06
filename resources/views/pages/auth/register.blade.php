@@ -67,6 +67,8 @@
       />
     </label>
 
+    <x-turnstile />
+
     <button type="submit" class="hero-cta auth-form__submit" data-test="register-user-button">
       {{ __('Daftar') }}
     </button>
