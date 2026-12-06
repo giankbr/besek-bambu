@@ -29,21 +29,29 @@
 @section('content')
   <x-navbar />
   <main id="main-content" class="page-main">
-    <section class="container">
-      <div class="cat-banner" style="background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.5)), url('{{ image_src($category->image_url) }}');">
-        <div class="cat-banner__inner">
-          <div class="eyebrow eyebrow--light">{{ __('Kategori') }}</div>
-          <h1 class="cat-banner__title"><em>{{ $category->title }}</em></h1>
-          <p class="cat-banner__count">{{ $products->total() }} {{ __('produk') }}</p>
+    <section class="bb-wrap">
+      <x-page-head
+        :crumbs="[
+            ['label' => __('Beranda'), 'url' => route('home')],
+            ['label' => __('Produk Besek Bambu'), 'url' => route('shop.index')],
+            ['label' => $category->title],
+        ]"
+        :schema="false"
+        compact
+      />
+      <div class="bb-shop__top">
+        <div>
+          <h1 class="section-title">{{ $category->title }}</h1>
+          <p class="bb-shop__lead">{{ $products->total() }} {{ __('produk') }}</p>
         </div>
       </div>
     </section>
 
-    <section class="container">
+    <section class="bb-wrap bb-shop">
       @if ($products->count() === 0)
         <p class="shop-empty sf-empty">{{ __('Belum ada produk di kategori ini.') }}</p>
       @else
-        <div class="grid-4 shop-grid">
+        <div class="bb-grid shop-grid">
           @foreach ($products as $product)
             <x-product-card :product="$product" />
           @endforeach

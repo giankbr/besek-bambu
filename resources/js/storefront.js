@@ -960,9 +960,7 @@ const init = () => {
     ignoreMobileResize: true,
   })
 
-  initNav()
   initHero()
-  initScrollReveal()
   initNewsletterMotion()
   initGalleryMotion()
   initReviewsMotion()

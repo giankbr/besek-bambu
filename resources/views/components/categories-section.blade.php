@@ -1,20 +1,21 @@
-@props(['categories'])
+@props(['categories' => collect()])
 
-<section class="section">
-  <div class="section-head">
-    <div>
-      <div class="section-title">Jelajahi koleksi <em>besek kami</em></div>
-    </div>
-  </div>
-
-  <div class="cat-grid">
-    @foreach ($categories as $i => $category)
-      <a class="cat cat-{{ $i + 1 }}" href="{{ route('shop.category', $category) }}" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.4)), url('{{ image_src($category->image_url) }}');">
-        <div class="cat-content">
-          <h3>{{ $category->title }}</h3>
-          <span class="tag">Belanja</span>
-        </div>
+@if (collect($categories)->isNotEmpty())
+  <section class="bb-cats" aria-label="{{ __('Kategori') }}">
+    @foreach ($categories as $category)
+      <a class="bb-cat" href="{{ route('shop.category', $category) }}">
+        <span class="bb-cat__img bb-media bb-ph">
+          @if (filled($category->image_url))
+            <img src="{{ image_src($category->image_url) }}" alt="" width="400" height="300" loading="lazy" decoding="async" />
+          @endif
+        </span>
+        <span class="bb-cat__row">
+          <span class="bb-cat__name">{{ $category->title }}</span>
+          @if (($category->products_count ?? 0) > 0)
+            <span class="bb-cat__note">{{ __(':count produk', ['count' => $category->products_count]) }}</span>
+          @endif
+        </span>
       </a>
     @endforeach
-  </div>
-</section>
+  </section>
+@endif

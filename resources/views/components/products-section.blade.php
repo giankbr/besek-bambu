@@ -1,17 +1,14 @@
 @props(['products'])
 
-<section class="section">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">{{ __('Pilihan utama · Anyaman bambu') }}</div>
-      <div class="section-title">{!! __('Produk <em>:store</em>', ['store' => e(store_name())]) !!}</div>
-    </div>
-    <a href="{{ route('shop.index') }}" class="view-more">{{ __('Lihat semua') }} →</a>
+<section class="bb-section" aria-labelledby="home-products-title">
+  <div class="bb-section__head">
+    <h2 id="home-products-title" class="bb-h2">{{ __('Paling sering dipesan') }}</h2>
+    <a href="{{ route('shop.index') }}" class="bb-link-under">{{ __('Lihat semua produk') }}</a>
   </div>
 
-  <div class="grid-4">
+  <div class="bb-grid">
     @foreach ($products as $product)
-      <x-product-card :product="$product" />
+      <x-product-card :product="$product" :badge="$loop->first ? __('Terlaris') : null" />
     @endforeach
   </div>
 </section>

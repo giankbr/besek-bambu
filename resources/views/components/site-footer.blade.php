@@ -8,58 +8,48 @@
     'tiktok' => 'TikTok',
     'whatsapp' => 'WhatsApp',
   ];
-  $words = array_values(array_filter(explode(' ', $brandName)));
-  $isLongBrand = count($words) > 3;
-  $half = (int) ceil(count($words) / 2);
-  $brandLines = [
-    implode(' ', array_slice($words, 0, $half)),
-    implode(' ', array_slice($words, $half)),
-  ];
+  $activeLocale = app()->getLocale();
 @endphp
-<footer @class([
-  'site-footer',
-  'site-footer--compact' => ! request()->routeIs('home', 'about', 'contact', 'gallery', 'faq', 'blog.*', 'wholesale', 'privacy', 'terms', 'shop.*', 'cart.show', 'checkout.show', 'checkout.confirmation', 'payment.pay'),
-])>
-  <div class="container">
-    <div class="foot-upper">
-      <p class="foot-tag">{{ $tagline }}</p>
-      <nav class="foot-nav" aria-label="{{ __('Navigasi footer') }}">
-        <a href="{{ route('shop.index') }}">{{ __('nav.shop') }}</a>
+<footer class="site-footer bb-footer">
+  <div class="bb-wrap">
+    <div class="bb-footer__top">
+      <div class="bb-footer__brand">
+        <a href="{{ route('home') }}" class="bb-footer__logo" aria-label="{{ $brandName }}">
+          <x-brand-logo :size="72" />
+        </a>
+        <p>{{ $tagline }}</p>
+        <a href="{{ route('wholesale') }}" class="bb-btn bb-btn--dark bb-btn--sm">{{ __('Pesan grosir') }}</a>
+      </div>
+      <nav class="bb-footer__col" aria-label="{{ __('Belanja') }}">
+        <strong>{{ __('Belanja') }}</strong>
+        <a href="{{ route('shop.index') }}">{{ __('Semua produk') }}</a>
         <a href="{{ route('wholesale') }}">{{ __('Grosir & Custom') }}</a>
+        <a href="{{ route('account.orders') }}" rel="nofollow">{{ __('Pesanan saya') }}</a>
+      </nav>
+      <nav class="bb-footer__col" aria-label="{{ __('Info') }}">
+        <strong>{{ __('Info') }}</strong>
+        <a href="{{ route('about') }}">{{ __('nav.about') }}</a>
         <a href="{{ route('blog.index') }}">{{ __('Blog') }}</a>
         <a href="{{ route('gallery') }}">{{ __('nav.gallery') }}</a>
-        <a href="{{ route('about') }}">{{ __('nav.about') }}</a>
         <a href="{{ route('faq') }}">{{ __('FAQ') }}</a>
         <a href="{{ route('contact') }}">{{ __('nav.contact') }}</a>
       </nav>
-    </div>
-
-    <div class="foot-mega" data-mega-brand>
-      <div @class(['foot-mega__brand', 'mega-brand', 'mega-brand--long' => $isLongBrand]) aria-label="{{ $brandName }}">
-        @foreach (array_filter($brandLines) as $index => $line)
-          <span class="mega-brand__line">
-            <span class="mega-brand__fill @if ($index > 0) mega-brand__fill--accent @endif">{{ $line }}</span>
-          </span>
-        @endforeach
-      </div>
-    </div>
-
-    <div class="foot-lower">
-      <a class="join-btn" href="{{ route('shop.index') }}">{{ __('Belanja sekarang') }} ↗</a>
-      <div class="foot-lower__aside">
-        <nav class="foot-legal" aria-label="{{ __('Legal') }}">
-          <a href="{{ route('privacy') }}">{{ __('Kebijakan Privasi') }}</a>
-          <a href="{{ route('terms') }}">{{ __('Syarat & Ketentuan') }}</a>
+      @if (count($socials) > 0)
+        <nav class="bb-footer__col" aria-label="{{ __('Media sosial') }}">
+          <strong>{{ __('Ikuti kami') }}</strong>
+          @foreach ($socials as $key => $url)
+            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer{{ str_contains($url, 'wa.me') ? ' nofollow' : '' }}">{{ $socialLabels[$key] ?? ucfirst($key) }}</a>
+          @endforeach
         </nav>
-        @if (count($socials) > 0)
-          <div class="foot-socials">
-            @foreach ($socials as $key => $url)
-              <a href="{{ $url }}" target="_blank" rel="noopener noreferrer{{ str_contains($url, 'wa.me') ? ' nofollow' : '' }}">{{ $socialLabels[$key] ?? ucfirst($key) }}</a>
-            @endforeach
-          </div>
-        @endif
-        <p class="foot-meta">© {{ date('Y') }} {{ $brandName }}</p>
-      </div>
+      @endif
+    </div>
+    <div class="bb-footer__bottom">
+      <span>© {{ date('Y') }} {{ $brandName }}</span>
+      <nav aria-label="{{ __('Legal') }}">
+        <a href="{{ route('privacy') }}">{{ __('Kebijakan Privasi') }}</a>
+        <a href="{{ route('terms') }}">{{ __('Syarat & Ketentuan') }}</a>
+        <a href="{{ localized_url($activeLocale === 'en' ? 'id' : 'en') }}">{{ $activeLocale === 'en' ? 'Bahasa Indonesia' : 'English' }}</a>
+      </nav>
     </div>
   </div>
 </footer>

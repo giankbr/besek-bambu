@@ -1,70 +1,37 @@
-@props(['galleryItems' => collect()])
+@props(['photo' => null])
 
-@php
-  $pool = $galleryItems->whereNotNull('image_url')->where('image_url', '!=', '')->values();
-  $photos = $pool->isEmpty()
-    ? collect()
-    : collect(range(0, 3))->map(fn (int $i) => $pool->get($i % $pool->count()));
-@endphp
+<section id="newsletter" class="bb-section" aria-labelledby="newsletter-title">
+  <div class="bb-news">
+    <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
+      @if ($photo)
+        <img src="{{ image_src($photo) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      @endif
+    </div>
 
-<section id="newsletter" class="newsletter-section" data-motion="newsletter" aria-labelledby="newsletter-title">
-  <div class="newsletter">
-    @if ($photos->isNotEmpty())
-      <div class="newsletter-photos" aria-hidden="true">
-        @foreach ($photos as $photo)
-          <figure class="news-photo">
-            <img src="{{ image_src($photo->image_url) }}" alt="" width="200" height="200" loading="lazy" decoding="async" />
-          </figure>
-        @endforeach
-      </div>
-    @endif
-
-    <div class="news-center">
-      <p class="label">{{ __('Newsletter') }}</p>
-      <h2 id="newsletter-title" class="big">
-        <span class="big-line">{{ __('Daftar email') }}</span>
-        <span class="big-accent">{{ __('info terbaru') }}</span>
-      </h2>
+    <div class="bb-news__body">
+      <h2 id="newsletter-title">{{ __('Dapat kabar duluan soal produk baru dan harga grosir.') }}</h2>
+      <p>{{ __('Kami kirim email sebulan sekali. Isinya produk baru, ide hantaran, dan promo grosir. Bisa berhenti kapan saja.') }}</p>
 
       @if (session('newsletter_status'))
-        <p class="newsletter-flash" role="status">{{ session('newsletter_status') }}</p>
+        <p class="bb-news__flash" role="status">{{ session('newsletter_status') }}</p>
       @endif
-
       @if ($errors->has('name') || $errors->has('email'))
-        <p class="newsletter-flash newsletter-flash--error" role="alert">
-          {{ $errors->first('name') ?: $errors->first('email') }}
-        </p>
+        <p class="bb-news__flash bb-news__flash--error" role="alert">{{ $errors->first('name') ?: $errors->first('email') }}</p>
       @endif
 
-      <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="post">
+      <form class="bb-news__form" action="{{ route('newsletter.subscribe') }}" method="post">
         @csrf
         <input type="text" name="company" value="" tabindex="-1" autocomplete="off" class="newsletter-honeypot" aria-hidden="true" />
-        <label class="newsletter-field">
-          <span class="visually-hidden">{{ __('Nama Anda') }}</span>
-          <input
-            type="text"
-            name="name"
-            value="{{ old('name') }}"
-            placeholder="{{ __('Nama Anda') }}"
-            required
-            autocomplete="name"
-          />
+        <label class="bb-news__field">
+          <span>{{ __('Nama') }}</span>
+          <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name" />
         </label>
-        <label class="newsletter-field">
-          <span class="visually-hidden">{{ __('Email') }}</span>
-          <input
-            type="email"
-            name="email"
-            value="{{ old('email') }}"
-            placeholder="{{ __('Email Anda') }}"
-            required
-            autocomplete="email"
-            inputmode="email"
-          />
+        <label class="bb-news__field">
+          <span>{{ __('Email') }}</span>
+          <input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required autocomplete="email" inputmode="email" />
         </label>
-        <button type="submit">{{ __('Daftar') }}</button>
+        <button type="submit" class="bb-btn bb-btn--primary">{{ __('Daftar') }}</button>
       </form>
-      <p class="sub">{{ __('Kabar produk, tips packing hantaran, dan cerita dari pengrajin kami.') }}</p>
     </div>
   </div>
 </section>

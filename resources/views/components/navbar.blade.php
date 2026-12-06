@@ -48,12 +48,16 @@
       : null;
 @endphp
 
-<header class="site-header">
-  <div class="container">
-    <nav class="navbar">
+<div class="bb-promo">
+  {{ __('Pesan mulai 25 pcs, harga per pcs makin murah.') }} <a href="{{ route('wholesale') }}">{{ __('Lihat harga grosir') }}</a>
+</div>
+
+<header class="site-header bb-header">
+  <div class="bb-wrap">
+    <nav class="navbar bb-header__bar" aria-label="{{ __('Navigasi utama') }}">
       <button
         type="button"
-        class="nav-mobile__btn"
+        class="nav-mobile__btn bb-iconbtn"
         data-nav-mobile-toggle
         aria-expanded="false"
         aria-controls="nav-mobile-panel"
@@ -63,7 +67,16 @@
         <span class="nav-mobile__icon nav-mobile__icon--close" aria-hidden="true"><x-icons.close /></span>
       </button>
 
-      <ul class="nav-links">
+      <a
+        class="bb-brand @if ($isHome) is-active @endif"
+        href="{{ route('home') }}"
+        aria-label="{{ $brandName }}"
+        @if ($isHome) aria-current="page" @endif
+      >
+  <x-brand-logo :size="44" />
+      </a>
+
+      <ul class="bb-nav">
         @foreach ($mobileNavLinks as $link)
           <li>
             <a
@@ -75,82 +88,57 @@
         @endforeach
       </ul>
 
-      <a
-        class="logo @if ($isHome) is-active @endif"
-        href="{{ route('home') }}"
-        aria-label="{{ $brandName }}"
-        @if ($isHome) aria-current="page" @endif
-      >
-        @if ($brandLogo)
-          <img src="{{ $brandLogo }}" alt="{{ $brandName }}" class="sf-brand-logo" />
-        @else
-          <span class="logo__text" aria-hidden="true">
-            <span class="logo__line">{{ $brandLineOne }}</span>
-            @if ($brandLineTwo)
-              <span class="logo__line logo__line--sub">{{ $brandLineTwo }}</span>
-            @endif
-          </span>
-        @endif
-      </a>
-
-      <div class="nav-actions">
-        <div class="nav-actions__cluster">
-          @auth
-            <a
-              href="{{ route('account.index') }}"
-              class="nav-actions__link @if ($isAccountArea) is-active @endif"
-              aria-label="{{ __('nav.account') }}"
-              rel="nofollow"
-              @if ($isAccountArea) aria-current="page" @endif
-            >
-              <x-icons.user class="nav-actions__icon" />
-              <span class="nav-actions__label">{{ auth()->user()->name }}</span>
-            </a>
-          @else
-            <a
-              href="{{ route('login') }}"
-              class="nav-actions__link @if ($isAccountArea) is-active @endif"
-              aria-label="{{ __('nav.login_register') }}"
-              rel="nofollow"
-              @if ($isAccountArea) aria-current="page" @endif
-            >
-              <x-icons.user class="nav-actions__icon" />
-              <span class="nav-actions__label">{{ __('nav.login_register') }}</span>
-            </a>
-          @endauth
+      <div class="bb-actions">
+        <a href="{{ route('shop.index') }}#shop-search" class="bb-iconbtn bb-iconbtn--search" aria-label="{{ __('Cari produk') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        </a>
+        @auth
           <a
-            href="{{ route('cart.show') }}"
-            class="nav-actions__link nav-actions__link--cart @if ($isCartFlow) is-active @endif"
-            aria-label="{{ __('nav.cart') }} ({{ $cartCount }})"
+            href="{{ route('account.index') }}"
+            class="bb-iconbtn @if ($isAccountArea) is-active @endif"
+            aria-label="{{ __('nav.account') }}"
             rel="nofollow"
-            @if ($isCartFlow) aria-current="page" @endif
-          >
-            <x-icons.cart class="nav-actions__icon" />
-            <span class="nav-actions__cart-badge" aria-hidden="true">{{ $cartCount }}</span>
-            <span class="nav-actions__label nav-actions__label--cart">{{ __('nav.cart') }} ({{ $cartCount }})</span>
-          </a>
-          <x-theme-toggle />
-          <details class="nav-lang" data-nav-lang>
-            <summary class="nav-lang__toggle" aria-label="{{ __('nav.language') }}">
-              <x-icons.globe class="nav-lang__icon" />
-              <span class="nav-lang__current">{{ strtoupper($activeLocale) }}</span>
-              <svg class="nav-lang__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </summary>
-            <div class="nav-lang__menu" role="menu">
-              @foreach ($locales as $code => $label)
-                <a
-                  href="{{ localized_url($code) }}"
-                  class="nav-lang__item @if ($activeLocale === $code) is-active @endif"
-                  role="menuitem"
-                  @if ($activeLocale === $code) aria-current="true" @endif
-                >
-                  <span class="nav-lang__dot" aria-hidden="true"></span>
-                  {{ $label }}
-                </a>
-              @endforeach
-            </div>
-          </details>
-        </div>
+            @if ($isAccountArea) aria-current="page" @endif
+          ><x-icons.user /></a>
+        @else
+          <a
+            href="{{ route('login') }}"
+            class="bb-iconbtn @if ($isAccountArea) is-active @endif"
+            aria-label="{{ __('nav.login_register') }}"
+            rel="nofollow"
+            @if ($isAccountArea) aria-current="page" @endif
+          ><x-icons.user /></a>
+        @endauth
+        <x-theme-toggle />
+        <details class="nav-lang" data-nav-lang>
+          <summary class="nav-lang__toggle" aria-label="{{ __('nav.language') }}">
+            <span class="nav-lang__current">{{ strtoupper($activeLocale) }}</span>
+            <svg class="nav-lang__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <div class="nav-lang__menu" role="menu">
+            @foreach ($locales as $code => $label)
+              <a
+                href="{{ localized_url($code) }}"
+                class="nav-lang__item @if ($activeLocale === $code) is-active @endif"
+                role="menuitem"
+                @if ($activeLocale === $code) aria-current="true" @endif
+              >
+                <span class="nav-lang__dot" aria-hidden="true"></span>
+                {{ $label }}
+              </a>
+            @endforeach
+          </div>
+        </details>
+        <a
+          href="{{ route('cart.show') }}"
+          class="bb-cartpill @if ($isCartFlow) is-active @endif"
+          aria-label="{{ __('nav.cart') }} ({{ $cartCount }})"
+          rel="nofollow"
+          @if ($isCartFlow) aria-current="page" @endif
+        >
+          <x-icons.cart />
+          <span class="bb-cartpill__label">{{ __('nav.cart') }}</span><span class="bb-cartpill__count">{{ $cartCount }}</span>
+        </a>
       </div>
     </nav>
   </div>
@@ -175,11 +163,7 @@
         class="nav-mobile__brand"
         @if ($isHome) aria-current="page" @endif
       >
-        @if ($brandLogo)
-          <img src="{{ $brandLogo }}" alt="{{ $brandName }}" class="sf-brand-logo" width="120" height="32" />
-        @else
-          <span class="nav-mobile__brand-text">{{ \Illuminate\Support\Str::lower($brandName) }}</span>
-        @endif
+        <x-brand-logo :size="36" />
       </a>
       <button
         type="button"

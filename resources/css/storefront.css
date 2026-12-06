@@ -6,6 +6,7 @@
 @import './storefront-legacy.css';
 
 @import 'tailwindcss';
+@import './storefront-redesign.css';
 
 @source '../views/shop';
 @source '../views/cart';

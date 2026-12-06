@@ -24,16 +24,15 @@
 @section('content')
   <x-navbar />
   <main id="main-content" class="page-main">
-    <div class="container page-shell">
-      <div class="page-hero-shell">
-        <x-hero />
-      </div>
-      <x-products-section :products="$products" />
-      <x-story-band />
-      <x-gallery-section :gallery-items="$galleryItems" />
+    <div class="bb-wrap">
+      <x-hero :gallery-items="$galleryItems" :products="$products" />
+      <x-categories-section :categories="$categories ?? collect()" />
+      <x-products-section :products="$products->take(8)" />
+    </div>
+    <x-story-band />
+    <div class="bb-wrap">
       <x-reviews-section :reviews="$reviews" />
-      <x-collage-section :gallery-items="$galleryItems" />
-      <x-newsletter :gallery-items="$galleryItems" />
+      <x-newsletter :photo="optional($products->firstWhere('image_url', '!=', null))->image_url" />
     </div>
     <x-site-footer />
   </main>

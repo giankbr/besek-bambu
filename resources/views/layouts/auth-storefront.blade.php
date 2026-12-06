@@ -21,24 +21,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
 </head>
 <body class="storefront-body auth-storefront-page">
-  <div class="auth-theme-bar">
-    <x-theme-toggle />
-  </div>
-  <main id="main-content" class="page-main auth-storefront-main">
-    <div class="auth-storefront-inner">
-      <div class="auth-storefront-card">
-        <x-auth-brand />
-        @yield('auth')
+  <div class="bb-auth">
+    <header class="bb-wrap bb-auth__top">
+      <a href="{{ route('home') }}" class="bb-brand" aria-label="{{ store_name() }}">
+        <x-brand-logo :size="44" />
+      </a>
+      <div class="auth-theme-bar"><x-theme-toggle /></div>
+    </header>
+    <main id="main-content" class="page-main bb-wrap bb-auth__grid">
+      <div class="bb-auth__aside bb-ph">
+        <p>{{ __('Simpan wishlist, lacak pesanan, pesan ulang dalam sekali klik.') }}</p>
       </div>
-    </div>
-  </main>
+      <div class="bb-auth__main">
+        @if (request()->routeIs('login', 'register'))
+          <nav class="bb-auth__tabs" aria-label="{{ __('Masuk atau daftar') }}">
+            <a href="{{ route('login') }}" @class(['is-active' => request()->routeIs('login')]) @if (request()->routeIs('login')) aria-current="page" @endif>{{ __('Masuk') }}</a>
+            <a href="{{ route('register') }}" @class(['is-active' => request()->routeIs('register')]) @if (request()->routeIs('register')) aria-current="page" @endif>{{ __('Daftar') }}</a>
+          </nav>
+        @endif
+        <div class="auth-storefront-card">
+          @yield('auth')
+        </div>
+      </div>
+    </main>
+  </div>
   <x-floating-whatsapp />
 </body>
 </html>
