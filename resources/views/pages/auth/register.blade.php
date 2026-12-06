@@ -67,6 +67,9 @@
       />
     </label>
 
+    <x-math-captcha form="register">
+      @error('captcha_answer')<span class="form-error">{{ $message }}</span>@enderror
+    </x-math-captcha>
     <x-turnstile />
 
     <button type="submit" class="hero-cta auth-form__submit" data-test="register-user-button">

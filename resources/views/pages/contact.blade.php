@@ -62,7 +62,13 @@
               <textarea name="message" rows="6" required minlength="10" maxlength="5000" placeholder="{{ __('Ceritakan ukuran, jumlah, tanggal butuh, dan kota tujuan pengiriman.') }}">{{ old('message') }}</textarea>
               @error('message')<span class="form-error">{{ $message }}</span>@enderror
             </label>
+            @guest
+              <x-math-captcha form="contact" class="bb-field">
+                @error('captcha_answer')<span class="form-error">{{ $message }}</span>@enderror
+              </x-math-captcha>
+            @endguest
             <x-turnstile />
+            @error('cf-turnstile-response')<span class="form-error">{{ $message }}</span>@enderror
             <button type="submit" class="bb-btn bb-btn--primary">{{ __('Kirim pesan') }}</button>
           </form>
         </section>

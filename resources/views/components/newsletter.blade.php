@@ -30,7 +30,7 @@
           <span>{{ __('Email') }}</span>
           <input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required autocomplete="email" inputmode="email" />
         </label>
-        <x-math-captcha form="newsletter" />
+        <x-math-captcha form="newsletter" class="bb-news__field" />
         <x-turnstile />
         <button type="submit" class="bb-btn bb-btn--primary">{{ __('Daftar') }}</button>
       </form>

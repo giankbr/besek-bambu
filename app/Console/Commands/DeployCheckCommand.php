@@ -81,9 +81,15 @@ class DeployCheckCommand extends Command
         $proxies = trim((string) env('TRUSTED_PROXIES', '*'));
 
         if ($proxies === '' || $proxies === '*') {
-            $this->addWarning('TRUSTED_PROXIES', 'jangan "*" di production — pin CIDR load balancer');
+            $this->addWarning('TRUSTED_PROXIES', 'jangan "*" di production. Di belakang Cloudflare, isi TRUSTED_PROXIES=cloudflare');
         } else {
             $this->markOk('TRUSTED_PROXIES', 'sudah dipin');
+        }
+
+        if (trim((string) env('TURNSTILE_SECRET_KEY', '')) === '') {
+            $this->addWarning('TURNSTILE_SECRET_KEY', 'kosong: form publik hanya dilindungi captcha manual');
+        } else {
+            $this->markOk('TURNSTILE_SECRET_KEY', 'terisi');
         }
     }
 

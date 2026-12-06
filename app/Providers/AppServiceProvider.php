@@ -54,8 +54,15 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('cart', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
         RateLimiter::for('checkout', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
         RateLimiter::for('shipping', fn (Request $request) => Limit::perMinute(180)->by($request->ip()));
-        RateLimiter::for('contact', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
-        RateLimiter::for('newsletter', fn (Request $request) => Limit::perMinute(15)->by($request->ip()));
+        // Public forms: a person sends a few at most; bots send hundreds.
+        RateLimiter::for('contact', fn (Request $request) => [
+            Limit::perMinute(3)->by('contact:'.$request->ip()),
+            Limit::perDay(15)->by('contact-day:'.$request->ip()),
+        ]);
+        RateLimiter::for('newsletter', fn (Request $request) => [
+            Limit::perMinute(5)->by('newsletter:'.$request->ip()),
+            Limit::perDay(20)->by('newsletter-day:'.$request->ip()),
+        ]);
         RateLimiter::for('reviews', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
         RateLimiter::for('payment-notification', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
     }

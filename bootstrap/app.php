@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureOrderAccessible;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,12 +25,17 @@ return Application::configure(basePath: dirname(__DIR__))
         // yet at this point in the bootstrap, but real environment
         // variables (Docker/systemd/Forge/etc.) are, which is how
         // production should set this anyway — also config:cache safe.
+        // TRUSTED_PROXIES=cloudflare trusts only Cloudflare's published
+        // ranges (plus a local web server in front of PHP), so the client IP
+        // comes from the address Cloudflare appends and can't be spoofed.
         $trustedProxies = env('TRUSTED_PROXIES', '*');
 
+        $proxyList = $trustedProxies === 'cloudflare'
+            ? [...require __DIR__.'/cloudflare-ips.php', '127.0.0.1', '::1']
+            : array_values(array_filter(array_map('trim', explode(',', (string) $trustedProxies))));
+
         $middleware->trustProxies(
-            at: $trustedProxies === '*'
-                ? '*'
-                : array_values(array_filter(array_map('trim', explode(',', (string) $trustedProxies)))),
+            at: $trustedProxies === '*' ? '*' : $proxyList,
         );
 
         $middleware->validateCsrfTokens(except: [
@@ -38,6 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             SetLocale::class,
+            SecurityHeaders::class,
         ]);
 
         $middleware->alias([

@@ -6,11 +6,15 @@ use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\GalleryItem;
 use App\Models\Product;
+use App\Rules\NoSpamContent;
+use App\Rules\PersonName;
 use App\Rules\Turnstile;
+use App\Support\MathCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 
 class PageController extends Controller
 {
@@ -89,11 +93,19 @@ class PageController extends Controller
         $request->validate(['cf-turnstile-response' => [new Turnstile]]);
 
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:60', new PersonName],
             'email' => ['required', 'email', 'max:255'],
-            'subject' => ['required', 'string', 'max:255'],
-            'message' => ['required', 'string', 'min:10', 'max:5000'],
+            'subject' => ['required', 'string', 'max:150', new NoSpamContent(maxLinks: 0)],
+            'message' => ['required', 'string', 'min:10', 'max:5000', new NoSpamContent],
         ]);
+
+        if (MathCaptcha::enabled() && ! $request->user()) {
+            $error = MathCaptcha::check('contact', $request->input('captcha_token'), $request->input('captcha_answer'));
+
+            if ($error !== null) {
+                throw ValidationException::withMessages(['captcha_answer' => $error]);
+            }
+        }
 
         $message = ContactMessage::create($data);
 
