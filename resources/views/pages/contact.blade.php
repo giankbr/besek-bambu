@@ -43,23 +43,23 @@
             <div class="bb-form__row">
               <label class="bb-field">
                 <span>{{ __('Nama') }}</span>
-                <input type="text" name="name" value="{{ old('name', auth()->user()->name ?? '') }}" required autocomplete="name" />
+                <input type="text" name="name" value="{{ old('name', auth()->user()->name ?? '') }}" placeholder="{{ __('Contoh: Siti Rahma') }}" required autocomplete="name" />
                 @error('name')<span class="form-error">{{ $message }}</span>@enderror
               </label>
               <label class="bb-field">
                 <span>{{ __('Email') }}</span>
-                <input type="email" name="email" value="{{ old('email', auth()->user()->email ?? '') }}" required autocomplete="email" />
+                <input type="email" name="email" value="{{ old('email', auth()->user()->email ?? '') }}" placeholder="nama@email.com" required autocomplete="email" />
                 @error('email')<span class="form-error">{{ $message }}</span>@enderror
               </label>
             </div>
             <label class="bb-field">
               <span>{{ __('Subjek') }}</span>
-              <input type="text" name="subject" value="{{ old('subject', request('subject')) }}" required />
+              <input type="text" name="subject" value="{{ old('subject', request('subject')) }}" placeholder="{{ __('Contoh: Pesan 200 besek 15×15 untuk hampers') }}" required />
               @error('subject')<span class="form-error">{{ $message }}</span>@enderror
             </label>
             <label class="bb-field">
               <span>{{ __('Pesan') }}</span>
-              <textarea name="message" rows="6" required minlength="10" maxlength="5000">{{ old('message') }}</textarea>
+              <textarea name="message" rows="6" required minlength="10" maxlength="5000" placeholder="{{ __('Ceritakan ukuran, jumlah, tanggal butuh, dan kota tujuan pengiriman.') }}">{{ old('message') }}</textarea>
               @error('message')<span class="form-error">{{ $message }}</span>@enderror
             </label>
             <x-turnstile />

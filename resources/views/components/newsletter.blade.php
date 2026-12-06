@@ -24,7 +24,7 @@
         <input type="text" name="company" value="" tabindex="-1" autocomplete="off" class="newsletter-honeypot" aria-hidden="true" />
         <label class="bb-news__field">
           <span>{{ __('Nama') }}</span>
-          <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name" />
+          <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ __('Contoh: Siti Rahma') }}" required autocomplete="name" />
         </label>
         <label class="bb-news__field">
           <span>{{ __('Email') }}</span>

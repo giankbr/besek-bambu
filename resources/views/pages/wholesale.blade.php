@@ -104,18 +104,23 @@
         </ul>
       </section>
 
-      <section class="bb-cta" aria-labelledby="cta-title">
-        <div class="bb-cta__copy">
+      <section class="bb-news bb-cta-panel" aria-labelledby="cta-title">
+        <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
+          @if ($photos->get(1) ?? $photos->first())
+            <img src="{{ image_src($photos->get(1) ?? $photos->first()) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          @endif
+        </div>
+        <div class="bb-news__body">
           <h2 id="cta-title">{{ __('Ceritakan kebutuhan Anda, kami kirim penawarannya.') }}</h2>
           <p>{{ __('Sebutkan model, jumlah, dan tanggal butuh. Kami balas di jam kerja.') }}</p>
           <div class="bb-page__ctas">
-            <a href="{{ $quoteUrl }}" class="bb-btn bb-btn--light">{{ __('Minta penawaran') }}</a>
+            <a href="{{ $quoteUrl }}" class="bb-btn bb-btn--primary">{{ __('Minta penawaran') }}</a>
             @if ($waUrl)
               <a href="{{ $waUrl }}" class="bb-btn bb-btn--wa" target="_blank" rel="noopener nofollow">{{ __('Chat WhatsApp') }}</a>
             @endif
           </div>
+          <x-store-contact-sidebar class="bb-cta-panel__contact" />
         </div>
-        <x-store-contact-sidebar class="bb-cta__contact" />
       </section>
     </div>
 

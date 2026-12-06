@@ -75,15 +75,21 @@
         </ul>
       </section>
 
-      <section class="bb-cta" aria-labelledby="about-cta-title">
-        <div class="bb-cta__copy">
+      <section class="bb-news bb-cta-panel" aria-labelledby="about-cta-title">
+        <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
+          @if ($photos->get(0))
+            <img src="{{ image_src($photos->get(0)) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          @endif
+        </div>
+        <div class="bb-news__body">
           <h2 id="about-cta-title">{{ __('Mampir atau hubungi kami.') }}</h2>
           <p>{{ __('Kami senang membantu memilih besek yang pas untuk acara atau usaha Anda.') }}</p>
           <div class="bb-page__ctas">
-            <a href="{{ route('contact') }}" class="bb-btn bb-btn--light">{{ __('Hubungi kami') }}</a>
+            <a href="{{ route('contact') }}" class="bb-btn bb-btn--primary">{{ __('Hubungi kami') }}</a>
+            <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--ghost">{{ __('Lihat katalog') }}</a>
           </div>
+          <x-store-contact-sidebar class="bb-cta-panel__contact" />
         </div>
-        <x-store-contact-sidebar class="bb-cta__contact" />
       </section>
     </div>
 
