@@ -12,7 +12,7 @@
     ],
     [
       'title' => __('Siap untuk usaha'),
-      'body' => __('Harga grosir bertingkat mulai 25 pcs, plus opsi sablon logo untuk brand Anda.'),
+      'body' => __('Harga grosir bertingkat mulai 25 pcs, plus stiker logo untuk brand Anda.'),
       'icon' => '<path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16v2a2.5 2.5 0 0 1-4 2 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4-2z" /><path d="M5 13v7h14v-7M10 20v-4h4v4" />',
     ],
   ];

@@ -228,7 +228,7 @@
               </div>
 
               @if ($product->description)
-                <p class="product-detail__desc">{!! nl2br(e($product->description)) !!}</p>
+                <x-product-description :text="$product->description" class="product-detail__desc" />
               @endif
 
               @if ($hasVariants)

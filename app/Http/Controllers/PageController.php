@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\GalleryItem;
+use App\Models\Product;
 use App\Rules\Turnstile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -23,7 +25,7 @@ class PageController extends Controller
 
     public function about()
     {
-        return view('pages.about');
+        return view('pages.about', ['photos' => $this->storyPhotos()]);
     }
 
     public function faq()
@@ -38,7 +40,32 @@ class PageController extends Controller
 
     public function wholesale()
     {
-        return view('pages.wholesale');
+        return view('pages.wholesale', ['photos' => $this->storyPhotos()]);
+    }
+
+    /**
+     * Product and gallery photos used to illustrate the about / wholesale pages.
+     *
+     * @return Collection<int, string>
+     */
+    protected function storyPhotos()
+    {
+        $products = Product::query()
+            ->where('is_active', true)
+            ->whereNotNull('image_url')
+            ->where('image_url', '!=', '')
+            ->orderBy('sort_order')
+            ->limit(4)
+            ->pluck('image_url');
+
+        $gallery = GalleryItem::query()
+            ->whereNotNull('image_url')
+            ->where('image_url', '!=', '')
+            ->orderBy('sort_order')
+            ->limit(4)
+            ->pluck('image_url');
+
+        return $products->concat($gallery)->unique()->values();
     }
 
     public function privacy()

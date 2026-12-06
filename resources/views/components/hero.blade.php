@@ -22,7 +22,7 @@
       <a href="{{ route('wholesale') }}" class="bb-btn bb-btn--ghost">{{ __('Pesan grosir') }}</a>
     </div>
     <ul class="bb-hero__ticks">
-      @foreach ([__('Aman untuk makanan'), __('Bisa sablon logo'), __('Kirim ke seluruh Indonesia')] as $tick)
+      @foreach ([__('Aman untuk makanan'), __('Bisa pakai stiker logo'), __('Kirim ke seluruh Indonesia')] as $tick)
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12l4 4L19 6" /></svg>
           {{ $tick }}
