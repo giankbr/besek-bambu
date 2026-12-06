@@ -35,13 +35,14 @@
     @for ($i = 0; $i < 3; $i++)
       <div class="bb-media bb-ph">
         @if ($photo = $heroPhotos->get($i))
-          <img
-            src="{{ image_src($photo['src']) }}"
-            alt="{{ $photo['alt'] ?: $heroAlts[$i] }}"
-            width="{{ $i === 0 ? 600 : 400 }}"
-            height="{{ $i === 0 ? 800 : 400 }}"
-            @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif
-            decoding="async"
+          <x-img
+            :src="$photo['src']"
+            :alt="$photo['alt'] ?: $heroAlts[$i]"
+            :sizes="$i === 0 ? '(max-width: 900px) 50vw, 300px' : '(max-width: 900px) 50vw, 300px'"
+            :display="$i === 0 ? 800 : 400"
+            :width="$i === 0 ? 600 : 400"
+            :height="$i === 0 ? 800 : 400"
+            :priority="$i === 0"
           />
         @endif
       </div>

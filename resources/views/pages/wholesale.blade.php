@@ -51,7 +51,7 @@
         </div>
         <div class="bb-page__photo bb-media bb-ph">
           @if ($photos->first())
-            <img src="{{ image_src($photos->first()) }}" alt="{{ __('Besek bambu untuk pesanan grosir') }}" width="720" height="720" fetchpriority="high" decoding="async" />
+            <x-img :src="$photos->first()" :alt="__('Besek bambu untuk pesanan grosir')" sizes="(max-width: 900px) 100vw, 600px" width="720" height="720" :priority="true" />
           @endif
         </div>
       </header>
@@ -107,7 +107,7 @@
       <section class="bb-news bb-cta-panel" aria-labelledby="cta-title">
         <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
           @if ($photos->get(1) ?? $photos->first())
-            <img src="{{ image_src($photos->get(1) ?? $photos->first()) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+            <x-img :src="$photos->get(1) ?? $photos->first()" alt="" sizes="(max-width: 860px) 100vw, 520px" width="640" height="640" />
           @endif
         </div>
         <div class="bb-news__body">

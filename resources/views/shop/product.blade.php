@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
 @section('title', $product->meta_title ?: meta_title($product->name, store_name()))
-@section('meta_description', $product->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($product->description ?? (__('Kerajinan bambu buatan tangan.').' '.$product->name)), 155))
+@section('meta_description', $product->meta_description ?: seo_description($product->description ?: __('Kerajinan bambu buatan tangan.').' '.$product->name))
 @section('og_type', 'product')
 @php
   $ogSrc = $product->og_image ? image_src($product->og_image) : ($product->image_url ? image_src($product->image_url) : null);
@@ -62,15 +62,15 @@
 
         $galleryImages = $product->images;
         $primary = $galleryImages->firstWhere('is_primary', true) ?? $galleryImages->first();
-        $heroSrc = $primary ? image_src($primary->path) : ($product->image_url ? image_src($product->image_url) : null);
+        $heroSrc = $primary ? \App\Support\ResponsiveImage::src($primary->path, 1200) : ($product->image_url ? \App\Support\ResponsiveImage::src($product->image_url, 1200) : null);
 
         $allMedia = collect();
         foreach ($galleryImages as $img) {
-          $src = image_src($img->path);
+          $src = \App\Support\ResponsiveImage::src($img->path, 1200);
           if ($src) $allMedia->push($src);
         }
         if ($allMedia->isEmpty() && $product->image_url) {
-          $allMedia->push(image_src($product->image_url));
+          $allMedia->push(\App\Support\ResponsiveImage::src($product->image_url, 1200));
         }
         $allMedia = $allMedia->values()->all();
         $hasMultiple = count($allMedia) > 1;

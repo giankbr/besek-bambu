@@ -179,6 +179,7 @@ class SitemapController extends Controller
     private function categoryUrls(): array
     {
         return Category::query()
+            ->whereHas('products', fn ($q) => $q->where('is_active', true))
             ->orderBy('sort_order')
             ->get()
             ->map(fn (Category $c) => [

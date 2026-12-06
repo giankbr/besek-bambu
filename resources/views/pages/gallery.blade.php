@@ -16,7 +16,7 @@
       />
 
       <header class="bb-page__header">
-        <h1 class="bb-page__title">{{ __('Galeri') }}</h1>
+        <h1 class="bb-page__title">{{ __('Galeri besek bambu') }}</h1>
         <p class="bb-page__lead">{{ __('Suasana, drop, dan momen yang menampilkan produk bambu buatan tangan kami.') }}</p>
       </header>
 
@@ -33,7 +33,7 @@
               <figure>
                 <div class="bb-gallery__img bb-media bb-ph">
                   @if (filled($item->image_url))
-                    <img src="{{ image_src($item->image_url) }}" alt="{{ $item->title }}" width="600" height="600" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" />
+                    <x-img :src="$item->image_url" :alt="$item->title" sizes="(max-width: 640px) 100vw, 400px" width="600" height="600" :priority="$loop->index < 3" />
                   @endif
                 </div>
                 <figcaption>

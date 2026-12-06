@@ -83,7 +83,7 @@
       @if (($categories ?? collect())->isNotEmpty())
         <nav class="bb-chips" aria-label="{{ __('Kategori') }}">
           <a href="{{ route('shop.index', array_filter(['q' => $searchTerm, 'sort' => $sort !== 'featured' ? $sort : null])) }}" @class(['bb-chip', 'is-active' => blank($activeCategory)]) @if (blank($activeCategory)) aria-current="page" @endif>{{ __('Semua') }}</a>
-          @foreach ($categories as $category)
+          @foreach ($categories->filter(fn ($c) => $c->products_count > 0 || $activeCategory === $c->slug) as $category)
             <a href="{{ route('shop.index', array_filter(['category' => $category->slug, 'q' => $searchTerm, 'sort' => $sort !== 'featured' ? $sort : null])) }}" @class(['bb-chip', 'is-active' => $activeCategory === $category->slug]) @if ($activeCategory === $category->slug) aria-current="page" @endif>{{ $category->title }}</a>
           @endforeach
         </nav>

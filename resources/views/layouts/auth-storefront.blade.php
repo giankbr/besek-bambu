@@ -46,7 +46,7 @@
       @endphp
       <div class="bb-auth__aside bb-media bb-ph">
         @if ($authPhoto)
-          <img src="{{ image_src($authPhoto) }}" alt="" width="720" height="900" decoding="async" />
+          <x-img :src="$authPhoto" alt="" sizes="(max-width: 900px) 0px, 50vw" width="720" height="900" :priority="true" />
         @endif
         <p>{{ __('Simpan wishlist, lacak pesanan, pesan ulang dalam sekali klik.') }}</p>
       </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ResponsiveImage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Filesystem\FilesystemAdapter;
@@ -21,6 +22,16 @@ class Media extends Model
         'width' => 'integer',
         'height' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        // Make fast WebP copies as soon as an image is uploaded.
+        static::created(function (Media $media) {
+            if ($media->isImage() && $media->disk === 'public') {
+                ResponsiveImage::generate($media->path);
+            }
+        });
+    }
 
     public function uploader(): BelongsTo
     {

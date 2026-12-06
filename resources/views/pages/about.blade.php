@@ -25,7 +25,7 @@
 
       <header class="bb-page__hero">
         <div class="bb-page__intro">
-          <h1 class="bb-page__title">{!! __('Dibuat dengan <em>tradisi</em>') !!}</h1>
+          <h1 class="bb-page__title">{{ __('Besek bambu, dibuat dengan tradisi') }}</h1>
           <p class="bb-page__lead">{{ __('Besek Bambu adalah studio kriya asli Indonesia yang menganyam benda sehari-hari dari bambu yang dipanen secara berkelanjutan. Setiap produk dibuat tangan oleh pengrajin yang keluarganya telah menekuni kerajinan ini turun-temurun.') }}</p>
           <div class="bb-page__ctas">
             <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--primary">{{ __('Lihat katalog') }}</a>
@@ -34,7 +34,7 @@
         </div>
         <div class="bb-page__photo bb-media bb-ph">
           @if ($photos->get(1))
-            <img src="{{ image_src($photos->get(1)) }}" alt="{{ __('Besek bambu buatan tangan') }}" width="720" height="720" fetchpriority="high" decoding="async" />
+            <x-img :src="$photos->get(1)" :alt="__('Besek bambu anyaman tangan')" sizes="(max-width: 900px) 100vw, 600px" width="720" height="720" :priority="true" />
           @endif
         </div>
       </header>
@@ -42,7 +42,7 @@
       <section class="bb-story">
         <div class="bb-story__photo bb-media bb-ph">
           @if ($photos->get(2))
-            <img src="{{ image_src($photos->get(2)) }}" alt="" width="640" height="480" loading="lazy" decoding="async" />
+            <x-img :src="$photos->get(2)" :alt="__('Besek bambu anyaman tangan')" sizes="(max-width: 900px) 100vw, 600px" width="640" height="480" />
           @endif
         </div>
         <div class="bb-story__copy">
@@ -54,7 +54,7 @@
       <section class="bb-story bb-story--flip">
         <div class="bb-story__photo bb-media bb-ph">
           @if ($photos->get(3))
-            <img src="{{ image_src($photos->get(3)) }}" alt="" width="640" height="480" loading="lazy" decoding="async" />
+            <x-img :src="$photos->get(3)" :alt="__('Besek bambu anyaman tangan')" sizes="(max-width: 900px) 100vw, 600px" width="640" height="480" />
           @endif
         </div>
         <div class="bb-story__copy">
@@ -78,7 +78,7 @@
       <section class="bb-news bb-cta-panel" aria-labelledby="about-cta-title">
         <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
           @if ($photos->get(0))
-            <img src="{{ image_src($photos->get(0)) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+            <x-img :src="$photos->get(0)" :alt="__('Besek bambu anyaman tangan')" sizes="(max-width: 900px) 100vw, 600px" width="640" height="640" />
           @endif
         </div>
         <div class="bb-news__body">

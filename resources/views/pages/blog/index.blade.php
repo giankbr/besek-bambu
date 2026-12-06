@@ -40,7 +40,7 @@
             <article @class(['bb-post', 'bb-post--lead' => $loop->first && $posts->currentPage() === 1])>
               <a href="{{ route('blog.show', $post) }}" class="bb-post__img bb-media bb-ph" tabindex="-1" aria-hidden="true">
                 @if ($cover)
-                  <img src="{{ image_src($cover) }}" alt="" width="640" height="400" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async" />
+                  <x-img :src="$cover" :alt="$post->localizedTitle()" sizes="(max-width: 900px) 100vw, 640px" width="640" height="400" :priority="$loop->first" />
                 @endif
               </a>
               <div class="bb-post__body">

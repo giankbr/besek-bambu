@@ -127,9 +127,68 @@ if (! function_exists('store_email_subject')) {
 }
 
 if (! function_exists('meta_title')) {
+    /**
+     * Page title for <title>. Google shows about 60 characters, so the store
+     * name is appended with " | " only while the whole title still fits.
+     */
     function meta_title(string ...$parts): string
     {
-        return implode(', ', array_filter($parts, static fn ($part) => $part !== '' && $part !== null));
+        $parts = array_values(array_filter($parts, static fn ($part) => $part !== '' && $part !== null));
+        if ($parts === []) {
+            return '';
+        }
+
+        $title = (string) array_shift($parts);
+        foreach ($parts as $part) {
+            $candidate = $title.' | '.$part;
+            if (mb_strlen($candidate) > 60) {
+                break;
+            }
+            $title = $candidate;
+        }
+
+        return $title;
+    }
+}
+
+if (! function_exists('seo_description')) {
+    /**
+     * Clean text for a meta description: one line, no list markers, cut at a
+     * word boundary near 155 characters so Google doesn't truncate mid-word.
+     */
+    function seo_description(?string $text, int $limit = 155): string
+    {
+        $text = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = preg_replace('/^\s*[-•*–]\s*/mu', '', $text);
+        $text = preg_replace('/\s*:\s*\n/u', ': ', $text);
+        $text = preg_replace('/\s*\n+\s*/u', '. ', trim($text));
+        $text = preg_replace('/\.\s*\./u', '.', $text);
+        $text = preg_replace('/\s+/u', ' ', $text);
+        $text = trim($text, ' .');
+
+        if (mb_strlen($text) <= $limit) {
+            return ($text === '' || preg_match('/[!?…]$/u', $text)) ? $text : $text.'.';
+        }
+
+        $cut = mb_substr($text, 0, $limit);
+        $space = mb_strrpos($cut, ' ');
+
+        return rtrim(mb_substr($cut, 0, $space ?: $limit), ' ,.;:-').'…';
+    }
+}
+
+if (! function_exists('seo_phone_e164')) {
+    function seo_phone_e164(?string $phone): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $phone);
+        if ($digits === '') {
+            return null;
+        }
+        if (str_starts_with($digits, '0')) {
+            $digits = '62'.substr($digits, 1);
+        }
+
+        return '+'.$digits;
     }
 }
 
@@ -706,7 +765,7 @@ if (! function_exists('default_home_meta_title')) {
     function default_home_meta_title(): string
     {
         return meta_title(
-            __('Besek Bambu Handmade — Hantaran, Hampers & Kemasan Anyaman'),
+            __('Besek Bambu Handmade: Hantaran, Hampers & Kemasan Anyaman'),
             store_name(),
         );
     }
@@ -716,7 +775,7 @@ if (! function_exists('default_shop_meta_title')) {
     function default_shop_meta_title(): string
     {
         return meta_title(
-            __('Produk Besek Bambu 7×7–20×20 — Hantaran & Hampers'),
+            __('Jual Besek Bambu 7×7 sampai 20×20, Grosir & Eceran'),
             store_name(),
         );
     }
@@ -733,7 +792,7 @@ if (! function_exists('seo_category_meta_title')) {
     function seo_category_meta_title(Category $category): string
     {
         return meta_title(
-            __('Besek Bambu :size — Hantaran, Hampers & Souvenir', ['size' => $category->title]),
+            __('Besek Bambu :size untuk Hantaran & Hampers', ['size' => $category->title]),
             store_name(),
         );
     }
@@ -1214,7 +1273,7 @@ if (! function_exists('seo_product_schema_node')) {
             '@type' => 'Product',
             '@id' => $productUrl.'#product',
             'name' => $product->name,
-            'description' => strip_tags((string) $product->description),
+            'description' => seo_description($product->description, 500) ?: $product->name,
             'sku' => 'BSK-'.$product->id,
             'mpn' => 'BSK-'.$product->id,
             'image' => $images !== [] ? $images : null,
@@ -1272,14 +1331,14 @@ if (! function_exists('seo_schema_graph')) {
                 'besek bambu',
             ]))),
             'url' => $root.'/',
-            'logo' => $logoUrl ? [
+            'logo' => [
                 '@type' => 'ImageObject',
-                'url' => $logoUrl,
-                'width' => 200,
-                'height' => 60,
-            ] : null,
+                'url' => $logoUrl ?: asset('images/logo-512.png'),
+                'width' => 512,
+                'height' => 512,
+            ],
             'email' => store_email() ?: null,
-            'telephone' => store_phone() ?: null,
+            'telephone' => seo_phone_e164(store_phone()),
             'address' => $postalAddress,
             'sameAs' => $socials !== [] ? $socials : null,
         ], fn ($value) => $value !== null && $value !== []);
@@ -1307,11 +1366,25 @@ if (! function_exists('seo_schema_graph')) {
             '@id' => seo_schema_id('localbusiness'),
             'name' => $brand,
             'url' => $root.'/',
-            'image' => default_og_image_url() ?: $logoUrl,
-            'telephone' => store_phone() ?: null,
+            'image' => default_og_image_url() ?: ($logoUrl ?: asset('images/logo-512.png')),
+            'logo' => $logoUrl ?: asset('images/logo-512.png'),
+            'telephone' => seo_phone_e164(store_phone()),
             'email' => store_email() ?: null,
             'address' => $postalAddress,
-            'areaServed' => store_location_area(),
+            'priceRange' => 'Rp',
+            'currenciesAccepted' => 'IDR',
+            'paymentAccepted' => 'Transfer bank, e-wallet, QRIS',
+            'openingHoursSpecification' => [[
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'opens' => '09:00',
+                'closes' => '17:00',
+            ]],
+            'areaServed' => [
+                ['@type' => 'Country', 'name' => 'Indonesia'],
+                ['@type' => 'AdministrativeArea', 'name' => store_location_area()],
+            ],
+            'parentOrganization' => ['@id' => $orgId],
             'sameAs' => $socials !== [] ? $socials : null,
         ], fn ($value) => $value !== null && $value !== []);
 

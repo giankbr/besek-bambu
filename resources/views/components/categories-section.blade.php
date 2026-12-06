@@ -1,12 +1,18 @@
 @props(['categories' => collect()])
 
+@php
+  // Only show categories that actually have products (empty ones are thin pages).
+  $categories = collect($categories)->filter(fn ($c) => ! isset($c->products_count) || $c->products_count > 0)->values();
+@endphp
+
 @if (collect($categories)->isNotEmpty())
   <section class="bb-cats" aria-label="{{ __('Kategori') }}">
     @foreach ($categories as $category)
       <a class="bb-cat" href="{{ route('shop.category', $category) }}">
         <span class="bb-cat__img bb-media bb-ph">
-          @if (filled($category->image_url))
-            <img src="{{ image_src($category->image_url) }}" alt="" width="400" height="300" loading="lazy" decoding="async" />
+          @php($catImage = $category->cover_image ?? $category->image_url)
+          @if (filled($catImage))
+            <x-img :src="$catImage" :alt="__('Besek bambu :size', ['size' => $category->title])" sizes="(max-width: 560px) 50vw, 300px" :display="400" width="400" height="300" />
           @endif
         </span>
         <span class="bb-cat__row">

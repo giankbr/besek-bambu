@@ -4,7 +4,7 @@
   <div class="bb-news">
     <div class="bb-news__media bb-media bb-ph" aria-hidden="true">
       @if ($photo)
-        <img src="{{ image_src($photo) }}" alt="" width="640" height="640" loading="lazy" decoding="async" />
+        <x-img :src="$photo" alt="" sizes="(max-width: 860px) 100vw, 520px" width="640" height="640" />
       @endif
     </div>
 

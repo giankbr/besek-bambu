@@ -2,6 +2,9 @@
 
 @section('title', seo_category_meta_title($category))
 @section('meta_description', seo_category_meta_description($category))
+@if ($products->total() === 0)
+  @section('meta_robots', 'noindex,follow')
+@endif
 @section('canonical', route('shop.category', $category))
 
 @push('head')
@@ -41,7 +44,7 @@
       />
       <div class="bb-shop__top">
         <div>
-          <h1 class="section-title">{{ $category->title }}</h1>
+          <h1 class="section-title">{{ \Illuminate\Support\Str::contains(\Illuminate\Support\Str::lower($category->title), 'besek') ? $category->title : __('Besek bambu :size', ['size' => $category->title]) }}</h1>
           <p class="bb-shop__lead">{{ $products->total() }} {{ __('produk') }}</p>
         </div>
       </div>

@@ -12,9 +12,9 @@
 @endphp
 
 <article class="bb-pcard" id="product-{{ $product->id }}">
-  <a class="bb-pcard__img bb-media bb-ph" href="{{ route('shop.product', $product) }}" aria-label="{{ $product->name }}" tabindex="-1">
+  <a class="bb-pcard__img bb-media bb-ph" href="{{ route('shop.product', $product) }}" tabindex="-1" aria-hidden="true">
     @if ($product->image_url)
-      <img src="{{ image_src($product->image_url) }}" alt="" loading="lazy" width="400" height="400" decoding="async" />
+      <x-img :src="$product->image_url" :alt="$product->name" sizes="(max-width: 560px) 50vw, (max-width: 1024px) 33vw, 300px" :display="400" width="400" height="400" />
     @else
       <span aria-hidden="true">{{ $product->icon }}</span>
     @endif

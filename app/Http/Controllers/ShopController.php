@@ -13,7 +13,10 @@ class ShopController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Category::orderBy('sort_order')->get();
+        $categories = Category::query()
+            ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+            ->orderBy('sort_order')
+            ->get();
 
         $sort = $request->string('sort')->toString() ?: 'featured';
         $minPrice = $request->integer('min_price');
