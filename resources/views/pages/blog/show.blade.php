@@ -54,52 +54,64 @@
 @section('content')
   <x-navbar />
   <main id="main-content" class="page-main">
-    <article class="container blog-article">
+    <article class="bb-wrap bb-page bb-article">
       <x-page-head
         :crumbs="[
             ['label' => __('Beranda'), 'url' => route('home')],
             ['label' => __('Blog'), 'url' => route('blog.index')],
             ['label' => $post->localizedTitle()],
         ]"
-        eyebrow="{{ __('Artikel') }}"
         :schema="false"
-      >
-        <h1 class="section-title page-head__title cart-title">{{ $post->localizedTitle() }}</h1>
-        <p class="blog-article__meta">
+        compact
+      />
+
+      <header class="bb-article__head">
+        <h1 class="bb-page__title">{{ $post->localizedTitle() }}</h1>
+        <p class="bb-article__meta">
           <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
           @if ($post->author_name)
-            <span aria-hidden="true">·</span>
-            <span>{{ $post->author_name }}</span>
+            <span>{{ __('oleh :name', ['name' => $post->author_name]) }}</span>
           @endif
         </p>
-      </x-page-head>
+        <x-blog-share :title="$post->localizedTitle()" :url="route('blog.show', $post)" />
+      </header>
 
-      <x-blog-share :title="$post->localizedTitle()" :url="route('blog.show', $post)" />
+      @if ($post->og_image)
+        <div class="bb-article__cover bb-media bb-ph">
+          <img src="{{ image_src($post->og_image) }}" alt="" width="1200" height="630" decoding="async" />
+        </div>
+      @endif
 
-      <div class="blog-article__body">
+      <div class="bb-article__body blog-article__body">
         {!! $post->localizedBody() !!}
       </div>
 
+      <aside class="bb-cta bb-article__cta" aria-label="{{ __('Belanja besek') }}">
+        <div class="bb-cta__copy">
+          <h2>{{ __('Siap memilih besek untuk acara Anda?') }}</h2>
+          <p>{{ __('Lihat semua ukuran di katalog, atau minta penawaran untuk pesanan grosir dan custom.') }}</p>
+        </div>
+        <div class="bb-page__ctas">
+          <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--light">{{ __('Lihat katalog besek') }}</a>
+          <a href="{{ route('wholesale') }}" class="bb-btn bb-btn--outline-light">{{ __('Pesan grosir / custom') }}</a>
+        </div>
+      </aside>
+
       @if ($related->isNotEmpty())
-        <section class="blog-related">
-          <h2 class="about-block__title">{{ __('Artikel lainnya') }}</h2>
-          <div class="blog-grid blog-grid--compact">
+        <section class="bb-block bb-article__related" aria-labelledby="related-title">
+          <h2 id="related-title" class="bb-h2">{{ __('Artikel lainnya') }}</h2>
+          <div class="bb-posts bb-posts--compact">
             @foreach ($related as $item)
-              <article class="blog-card">
-                <a href="{{ route('blog.show', $item) }}" class="blog-card__link">
-                  <h3 class="blog-card__title">{{ $item->localizedTitle() }}</h3>
-                  <span class="blog-card__more">{{ __('Baca') }} →</span>
-                </a>
+              <article class="bb-post">
+                <div class="bb-post__body">
+                  <time class="bb-post__date" datetime="{{ $item->published_at?->toDateString() }}">{{ $item->published_at?->translatedFormat('d F Y') }}</time>
+                  <h3 class="bb-post__title"><a href="{{ route('blog.show', $item) }}">{{ $item->localizedTitle() }}</a></h3>
+                </div>
               </article>
             @endforeach
           </div>
         </section>
       @endif
-
-      <div class="blog-article__cta">
-        <a href="{{ route('shop.index') }}" class="hero-cta">{{ __('Lihat katalog besek') }}</a>
-        <a href="{{ route('wholesale') }}" class="cart-link-btn">{{ __('Pesan grosir / custom') }}</a>
-      </div>
     </article>
 
     <x-site-footer />

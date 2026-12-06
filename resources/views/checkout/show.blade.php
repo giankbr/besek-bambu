@@ -13,17 +13,24 @@
 @section('content')
   <x-navbar />
   <main id="main-content" class="page-main">
-    <section class="container">
+    <section class="bb-wrap bb-page bb-checkout">
       <x-page-head
         :crumbs="[
             ['label' => __('Beranda'), 'url' => route('home')],
             ['label' => __('Keranjang'), 'url' => route('cart.show')],
             ['label' => __('Checkout')],
         ]"
-        eyebrow="{{ __('Hampir selesai') }}"
-      >
-        <h1 class="section-title page-head__title cart-title"><em>{{ __('Checkout') }}</em></h1>
-      </x-page-head>
+        compact
+      />
+
+      <div class="bb-cart__head">
+        <h1 class="bb-page__title">{{ __('Checkout') }}</h1>
+        <ol class="bb-progress" aria-label="{{ __('Langkah belanja') }}">
+          <li class="is-done"><span>1</span><b>{{ __('Keranjang') }}</b></li>
+          <li class="is-current" aria-current="step"><span>2</span><b>{{ __('Pengiriman') }}</b></li>
+          <li><span>3</span><b>{{ __('Pembayaran') }}</b></li>
+        </ol>
+      </div>
 
       @php
         $taxBase = max(0, $subtotal - $discount);
@@ -313,7 +320,7 @@
                 @csrf
                 <div class="cart-coupon__row">
                   <input type="text" name="code" placeholder="{{ __('Masukkan kode') }}" maxlength="64" />
-                  <button type="submit" class="cart-link-btn">{{ __('Terapkan') }}</button>
+                  <button type="submit" class="bb-btn bb-btn--ghost">{{ __('Terapkan') }}</button>
                 </div>
               </form>
             </details>

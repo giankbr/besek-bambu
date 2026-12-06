@@ -6,33 +6,46 @@
 @section('content')
   <x-navbar />
   <main id="main-content" class="page-main">
-    <section class="container gallery-page">
+    <div class="bb-wrap bb-page">
       <x-page-head
         :crumbs="[
             ['label' => __('Beranda'), 'url' => route('home')],
             ['label' => __('Galeri')],
         ]"
-        eyebrow="{{ __('Inspirasi') }}"
-      >
-        <h1 class="section-title shop-title">{!! __('Galeri <em>kami</em>') !!}</h1>
-      </x-page-head>
-      <p class="confirmation__lead" style="max-width:640px;margin-bottom:32px">{{ __('Suasana, drop, dan momen yang menampilkan produk bambu buatan tangan kami.') }}</p>
+        compact
+      />
+
+      <header class="bb-page__header">
+        <h1 class="bb-page__title">{{ __('Galeri') }}</h1>
+        <p class="bb-page__lead">{{ __('Suasana, drop, dan momen yang menampilkan produk bambu buatan tangan kami.') }}</p>
+      </header>
 
       @if ($items->isEmpty())
-        <p class="shop-empty sf-empty">{{ __('Belum ada item galeri.') }}</p>
-      @else
-        <div class="gallery-grid">
-          @foreach ($items as $item)
-            <div class="gallery-grid__card {{ $item->color_class }} {{ $item->drop ? 'drop' : '' }}" style="background-image: url('{{ image_src($item->image_url) }}');">
-              <div class="gallery-grid__caption">
-                <em>{{ $item->title }}</em>
-                @if ($item->subtitle)<span>{{ $item->subtitle }}</span>@endif
-              </div>
-            </div>
-          @endforeach
+        <div class="bb-empty">
+          <h2>{{ __('Belum ada item galeri.') }}</h2>
+          <p>{{ __('Sementara itu, lihat produk kami di katalog.') }}</p>
+          <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--primary">{{ __('Lihat katalog') }}</a>
         </div>
+      @else
+        <ul class="bb-gallery">
+          @foreach ($items as $item)
+            <li class="bb-gallery__item">
+              <figure>
+                <div class="bb-gallery__img bb-media bb-ph">
+                  @if (filled($item->image_url))
+                    <img src="{{ image_src($item->image_url) }}" alt="{{ $item->title }}" width="600" height="600" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" />
+                  @endif
+                </div>
+                <figcaption>
+                  <strong>{{ $item->title }}</strong>
+                  @if ($item->subtitle)<span>{{ $item->subtitle }}</span>@endif
+                </figcaption>
+              </figure>
+            </li>
+          @endforeach
+        </ul>
       @endif
-    </section>
+    </div>
 
     <x-site-footer />
   </main>

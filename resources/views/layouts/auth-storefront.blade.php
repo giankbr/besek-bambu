@@ -36,7 +36,18 @@
       <div class="auth-theme-bar"><x-theme-toggle /></div>
     </header>
     <main id="main-content" class="page-main bb-wrap bb-auth__grid">
-      <div class="bb-auth__aside bb-ph">
+      @php
+        $authPhoto = \App\Models\Product::query()
+            ->where('is_active', true)
+            ->whereNotNull('image_url')
+            ->where('image_url', '!=', '')
+            ->orderBy('sort_order')
+            ->value('image_url');
+      @endphp
+      <div class="bb-auth__aside bb-media bb-ph">
+        @if ($authPhoto)
+          <img src="{{ image_src($authPhoto) }}" alt="" width="720" height="900" decoding="async" />
+        @endif
         <p>{{ __('Simpan wishlist, lacak pesanan, pesan ulang dalam sekali klik.') }}</p>
       </div>
       <div class="bb-auth__main">

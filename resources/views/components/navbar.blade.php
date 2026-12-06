@@ -49,7 +49,9 @@
 @endphp
 
 <div class="bb-promo">
-  {{ __('Pesan mulai 25 pcs, harga per pcs makin murah.') }} <a href="{{ route('wholesale') }}">{{ __('Lihat harga grosir') }}</a>
+  <span class="bb-promo__long">{{ __('Pesan mulai 25 pcs, harga per pcs makin murah.') }}</span>
+  <span class="bb-promo__short">{{ __('Grosir mulai 25 pcs.') }}</span>
+  <a href="{{ route('wholesale') }}">{{ __('Lihat harga grosir') }}</a>
 </div>
 
 <header class="site-header bb-header">
@@ -153,55 +155,76 @@
 
 <div
   id="nav-mobile-panel"
-  class="nav-mobile__panel"
+  class="nav-mobile__panel bb-mnav"
   data-nav-mobile-panel
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ __('Menu') }}"
   hidden
 >
-    <div class="nav-mobile__head">
-      <a
-        href="{{ route('home') }}"
-        class="nav-mobile__brand"
-        @if ($isHome) aria-current="page" @endif
-      >
-        <x-brand-logo :size="36" />
-      </a>
-      <button
-        type="button"
-        class="nav-mobile__btn nav-mobile__btn--panel"
-        data-nav-mobile-toggle
-        aria-expanded="false"
-        aria-controls="nav-mobile-panel"
-        aria-label="{{ __('nav.close_menu') }}"
-      >
-        <span class="nav-mobile__icon" aria-hidden="true"><x-icons.close /></span>
-      </button>
-    </div>
+  <div class="bb-mnav__head">
+    <a href="{{ route('home') }}" class="bb-mnav__brand" aria-label="{{ $brandName }}" @if ($isHome) aria-current="page" @endif>
+      <x-brand-logo :size="40" />
+    </a>
+    <button
+      type="button"
+      class="bb-mnav__close"
+      data-nav-mobile-toggle
+      aria-expanded="false"
+      aria-controls="nav-mobile-panel"
+      aria-label="{{ __('nav.close_menu') }}"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
 
-    <div class="nav-mobile__inner">
-      <p class="nav-mobile__tagline">{{ $navTagline }}</p>
-
-      <nav class="nav-mobile__body" aria-label="{{ __('Menu') }}">
-        <ul class="nav-mobile__links">
-          @foreach ($mobileNavLinks as $link)
-            <li>
-              <a
-                href="{{ route($link['route']) }}"
-                class="nav-mobile__link @if ($link['active']) is-active @endif"
-                @if ($link['active']) aria-current="page" @endif
-              >
-                {{ $link['label'] }}
-              </a>
-            </li>
-          @endforeach
-        </ul>
-      </nav>
-
-      <div class="nav-mobile__bottom">
-        <a href="{{ route('shop.index') }}" class="nav-mobile__cta">
-          {{ __('Belanja sekarang') }}
-          <span class="nav-mobile__cta-icon" aria-hidden="true">↗</span>
+  <nav class="bb-mnav__nav" aria-label="{{ __('Navigasi utama') }}">
+    <ul>
+      <li>
+        <a href="{{ route('home') }}" @class(['is-active' => $isHome]) @if ($isHome) aria-current="page" @endif>
+          {{ __('Beranda') }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
         </a>
-        <x-theme-toggle class="nav-mobile__theme-btn" />
+      </li>
+      @foreach ($mobileNavLinks as $link)
+        <li>
+          <a href="{{ route($link['route']) }}" @class(['is-active' => $link['active']]) @if ($link['active']) aria-current="page" @endif>
+            {{ $link['label'] }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+      @endforeach
+    </ul>
+  </nav>
+
+  <div class="bb-mnav__quick">
+    @auth
+      <a href="{{ route('account.index') }}" class="bb-mnav__tile" rel="nofollow">
+        <x-icons.user />
+        <span>{{ __('nav.account') }}</span>
+      </a>
+    @else
+      <a href="{{ route('login') }}" class="bb-mnav__tile" rel="nofollow">
+        <x-icons.user />
+        <span>{{ __('Masuk') }}</span>
+      </a>
+    @endauth
+    <a href="{{ route('cart.show') }}" class="bb-mnav__tile" rel="nofollow">
+      <x-icons.cart />
+      <span>{{ __('nav.cart') }}</span>
+      <span class="bb-cartpill__count">{{ $cartCount }}</span>
+    </a>
+  </div>
+
+  <div class="bb-mnav__bottom">
+    <a href="{{ route('shop.index') }}" class="bb-btn bb-btn--primary bb-btn--block">{{ __('Belanja sekarang') }}</a>
+    <div class="bb-mnav__prefs">
+      <div class="bb-mnav__lang" role="group" aria-label="{{ __('nav.language') }}">
+        @foreach ($locales as $code => $label)
+          <a href="{{ localized_url($code) }}" @class(['is-active' => $activeLocale === $code]) @if ($activeLocale === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
+        @endforeach
       </div>
+      <x-theme-toggle class="bb-mnav__theme" />
     </div>
   </div>
+</div>

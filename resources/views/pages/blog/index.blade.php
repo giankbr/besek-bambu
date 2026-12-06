@@ -8,33 +8,46 @@
 @section('meta_description', $blogDescription)
 
 @section('content')
+  @php
+    $fallbackPhotos = \App\Models\Product::query()->where('is_active', true)->whereNotNull('image_url')->where('image_url', '!=', '')->orderBy('sort_order')->limit(6)->pluck('image_url')->values();
+    $coverFor = fn ($post, $i) => $post->og_image ?: $fallbackPhotos->get($i % max(1, $fallbackPhotos->count()));
+  @endphp
   <x-navbar />
   <main id="main-content" class="page-main">
-    <section class="container blog-section">
+    <div class="bb-wrap bb-page">
       <x-page-head
         :crumbs="[
             ['label' => __('Beranda'), 'url' => route('home')],
             ['label' => __('Blog')],
         ]"
-        eyebrow="{{ __('Tips & inspirasi') }}"
-      >
-        <h1 class="section-title page-head__title cart-title">{!! __('Panduan & <em>inspirasi</em> besek') !!}</h1>
-      </x-page-head>
+        compact
+      />
+
+      <header class="bb-page__header">
+        <h1 class="bb-page__title">{{ __('Panduan & inspirasi besek') }}</h1>
+        <p class="bb-page__lead">{{ __('Tips memilih ukuran, ide hantaran, dan cara merawat besek bambu.') }}</p>
+      </header>
 
       @if ($posts->count() === 0)
-        <p class="shop-empty sf-empty">{{ __('Belum ada artikel. Kembali lagi nanti.') }}</p>
+        <div class="bb-empty">
+          <h2>{{ __('Belum ada artikel.') }}</h2>
+          <p>{{ __('Kembali lagi nanti untuk tips dan inspirasi terbaru.') }}</p>
+        </div>
       @else
-        <div class="blog-grid">
+        <div class="bb-posts">
           @foreach ($posts as $post)
-            <article class="blog-card">
-              <a href="{{ route('blog.show', $post) }}" class="blog-card__link">
-                <time class="blog-card__date" datetime="{{ $post->published_at?->toDateString() }}">
-                  {{ $post->published_at?->translatedFormat('d F Y') }}
-                </time>
-                <h2 class="blog-card__title">{{ $post->localizedTitle() }}</h2>
-                <p class="blog-card__excerpt">{{ $post->localizedExcerpt() ?: \Illuminate\Support\Str::limit(strip_tags($post->localizedBody()), 140) }}</p>
-                <span class="blog-card__more">{{ __('Baca selengkapnya') }} →</span>
+            @php $cover = $coverFor($post, $loop->index); @endphp
+            <article @class(['bb-post', 'bb-post--lead' => $loop->first && $posts->currentPage() === 1])>
+              <a href="{{ route('blog.show', $post) }}" class="bb-post__img bb-media bb-ph" tabindex="-1" aria-hidden="true">
+                @if ($cover)
+                  <img src="{{ image_src($cover) }}" alt="" width="640" height="400" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async" />
+                @endif
               </a>
+              <div class="bb-post__body">
+                <time class="bb-post__date" datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
+                <h2 class="bb-post__title"><a href="{{ route('blog.show', $post) }}">{{ $post->localizedTitle() }}</a></h2>
+                <p class="bb-post__excerpt">{{ $post->localizedExcerpt() ?: \Illuminate\Support\Str::limit(strip_tags($post->localizedBody()), 140) }}</p>
+              </div>
             </article>
           @endforeach
         </div>
@@ -43,7 +56,7 @@
           {{ $posts->links() }}
         </div>
       @endif
-    </section>
+    </div>
 
     <x-site-footer />
   </main>

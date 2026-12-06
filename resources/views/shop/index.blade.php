@@ -91,6 +91,14 @@
 
       <div class="bb-shop__layout">
         <aside class="bb-filters" aria-label="{{ __('Filter') }}">
+          <details class="bb-filters__toggle" data-bb-filters open>
+            <summary class="bb-btn bb-btn--ghost">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+              {{ __('Cari & filter') }}
+              @if ($searchTerm || $minPrice || $maxPrice || $minRating)
+                <span class="bb-cartpill__count">{{ collect([$searchTerm, $minPrice || $maxPrice, $minRating])->filter()->count() }}</span>
+              @endif
+            </summary>
           <form method="get" action="{{ route('shop.index') }}" class="bb-filters">
             @if (filled($activeCategory))
               <input type="hidden" name="category" value="{{ $activeCategory }}" />
@@ -126,6 +134,7 @@
               @endif
             </div>
           </form>
+          </details>
           <div class="bb-filters__help">
             <strong>{{ __('Butuh ratusan pcs?') }}</strong>
             <span>{{ __('Konsultasi grosir & custom logo dengan tim kami.') }}</span>
@@ -166,4 +175,10 @@
 
     <x-site-footer />
   </main>
+  <script>
+    (() => {
+      const filters = document.querySelector('[data-bb-filters]');
+      if (filters && window.matchMedia('(max-width: 860px)').matches) filters.removeAttribute('open');
+    })();
+  </script>
 @endsection

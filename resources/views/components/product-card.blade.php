@@ -40,10 +40,10 @@
         <input type="hidden" name="product_id" value="{{ $product->id }}">
         <input type="hidden" name="quantity" value="{{ $product->min_order_quantity ?? 1 }}">
         <input type="hidden" name="stay" value="1">
-        <button type="submit" class="bb-pcard__add">{{ __('Tambah') }}</button>
+        <button type="submit" class="bb-btn bb-btn--ghost bb-pcard__add">{{ __('Tambah') }}</button>
       </form>
     @elseif ($product->stock > 0)
-      <a href="{{ route('shop.product', $product) }}" class="bb-pcard__add">{{ __('Pilih') }}</a>
+      <a href="{{ route('shop.product', $product) }}" class="bb-btn bb-btn--ghost bb-pcard__add">{{ __('Pilih') }}</a>
     @else
       <span class="bb-pcard__soldout">{{ __('Habis') }}</span>
     @endif
